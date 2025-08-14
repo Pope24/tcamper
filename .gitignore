@@ -1,0 +1,44 @@
+# ---- Global ----
+*.log
+*.tmp
+*.temp
+*.DS_Store
+Thumbs.db
+
+# ---- ASP.NET Core / .NET ----
+tcamper-server/.vs/
+tcamper-server/Tcamper-server/bin/
+tcamper-server/Tcamper-server/obj/
+tcamper-server/Tcamper-server/*.user
+tcamper-server/Tcamper-server/*.suo
+tcamper-server/Tcamper-server/packages/
+
+# Visual Studio cache
+tcamper-server/.vscode/
+*.vscode/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+
+# Rider / JetBrains
+.idea/
+
+# ---- ReactJS / Node.js ----
+tcamper-portal/node_modules/
+tcamper-portal/build/
+tcamper-portal/.env.local
+tcamper-portal/.env.development.local
+tcamper-portal/.env.test.local
+tcamper-portal/.env.production.local
+
+# ---- Logs ----
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Optional: OS-specific ----
+ehthumbs.db
+Icon?

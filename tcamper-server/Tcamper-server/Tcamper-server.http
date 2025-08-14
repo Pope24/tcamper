@@ -1,0 +1,6 @@
+@Tcamper_server_HostAddress = http://localhost:5240
+
+GET {{Tcamper_server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
