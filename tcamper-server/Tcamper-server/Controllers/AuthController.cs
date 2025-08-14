@@ -162,6 +162,7 @@ namespace Tcamper_server.Controllers
             await emailService.SendEmailAsync(user.Email, confirmationLink);
             return Ok(new { message = "We sent a confirmation email. Please check your inbox." });
         }
+
         [HttpPost("change-password")]
         public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordModel model)
         {
@@ -185,6 +186,7 @@ namespace Tcamper_server.Controllers
             await signInManager.SignOutAsync();
             return Ok(new { message = "Logged out successfully" });
         }
+        //Forward from api verify email
         [HttpGet("change-password")]
         public async Task<IActionResult> GetChangePasswordInfo(string userId, string token)
         {
