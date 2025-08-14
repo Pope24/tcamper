@@ -40,8 +40,8 @@ jobs:
 
       - name: Restore & Publish
         run: |
-          dotnet restore tcamper-server
-          dotnet publish tcamper-server/TcamperServer.csproj -c Release -o publish
+          dotnet restore tcamper-server/Tcamper-server/Tcamper-server.csproj
+          dotnet publish tcamper-server/Tcamper-server/Tcamper-server.csproj -c Release -o publish
 
       - name: Copy to EC2
         uses: appleboy/scp-action@v0.1.7

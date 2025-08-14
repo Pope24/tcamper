@@ -186,7 +186,7 @@ namespace Tcamper_server.Controllers
             await signInManager.SignOutAsync();
             return Ok(new { message = "Logged out successfully" });
         }
-        //Forward from api verify email
+        //Forward from api verify email portal
         [HttpGet("change-password")]
         public async Task<IActionResult> GetChangePasswordInfo(string userId, string token)
         {
