@@ -1,0 +1,233 @@
+﻿/* Nền trang */
+.booking.request-page {
+    background: #f3f4f6; /* xám nhạt */
+    min-height: 100vh;
+    padding: 24px 0 80px;
+    box-sizing: border-box;
+}
+
+/* Layout 2 cột */
+.request-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin: 24px auto;
+    max-width: 1200px;
+    padding: 0 16px;
+}
+
+/* Panel chung */
+.panel {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Kích thước 2 cột */
+.camper-card {
+    flex: 0 0 300px;
+}
+
+.order-card {
+    flex: 1 1 auto;
+}
+
+/* Headings */
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* căn giữa theo chiều dọc */
+    margin-bottom: 16px;
+}
+
+    .panel-head h3,
+    .panel-head .link-change {
+        font-size: 16px;
+        line-height: 1.4;
+        margin: 0;
+    }
+
+    .panel-head h3 {
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .panel-head .link-change {
+        color: #2563eb;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+        .panel-head .link-change:hover {
+            text-decoration: underline;
+        }
+
+.order-section h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 16px 0 8px;
+}
+
+/* Camper profile trong panel bên trái */
+.camper-profile.clean {
+    background: #fff;
+    border: none; /* bỏ viền phụ */
+    border-radius: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+    .camper-profile.clean .name {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #111827;
+    }
+
+    .camper-profile.clean .meta {
+        display: table;
+        width: 100%;
+        font-size: 15px; /* tăng lên cho dễ đọc, giống mẫu */
+        color: #111827;
+        table-layout: auto; /* cho cột value giãn tự nhiên */
+    }
+
+        .camper-profile.clean .meta .row {
+            display: table-row;
+        }
+
+        .camper-profile.clean .meta .label,
+        .camper-profile.clean .meta .value {
+            display: table-cell;
+            padding: 6px 12px 6px 0;
+            vertical-align: top;
+        }
+
+        .camper-profile.clean .meta .label {
+            font-weight: 600;
+            white-space: nowrap; 
+            width: 160px; 
+        }
+
+        .camper-profile.clean .meta .value {
+            font-weight: 400;
+            word-break: break-word;
+        }
+
+
+
+/* Grid 2 cột cho thông tin cá nhân */
+.grid.two-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+}
+
+.label {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.value {
+    font-weight: 500;
+}
+
+/* Bảng */
+.table-like {
+    width: 100%;
+    border-top: 1px solid #e5e7eb;
+    margin-top: 8px;
+}
+
+    .table-like .row {
+        display: flex;
+        border-bottom: 1px solid #e5e7eb;
+        padding: 10px 0;
+        font-size: 14px;
+    }
+
+        .table-like .row.header {
+            font-weight: 600;
+            background: #f9fafb;
+        }
+
+    .table-like .cell {
+        flex: 1;
+    }
+
+        .table-like .cell.right {
+            text-align: right;
+        }
+
+    .table-like .strong {
+        font-weight: 600;
+    }
+
+    .table-like .sub {
+        font-size: 12px;
+        color: #6b7280;
+    }
+
+/* Tổng cộng */
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    border-top: 2px solid #e5e7eb;
+    padding-top: 12px;
+    margin-top: 16px;
+}
+
+    .order-total .highlight {
+        color: #2563eb;
+        font-weight: 600;
+    }
+
+/* Thanh hành động dưới */
+.request-actions-bar {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+    .request-actions-bar .btn-secondary,
+    .request-actions-bar .btn-primary {
+        min-width: 140px;
+        padding: 10px 20px;
+        font-size: 15px;
+        font-weight: 500;
+        border-radius: 6px;
+        text-align: center;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+    }
+
+    /* Nút quay lại */
+    .request-actions-bar .btn-secondary {
+        background: #f3f4f6;
+        color: #111827;
+    }
+
+        .request-actions-bar .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+    /* Nút thanh toán */
+    .request-actions-bar .btn-primary {
+        background: #2563eb;
+        color: #fff;
+        font-weight: 600;
+    }
+
+        .request-actions-bar .btn-primary:hover {
+            background: #1d4ed8;
+        }

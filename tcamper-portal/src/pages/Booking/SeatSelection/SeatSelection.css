@@ -1,0 +1,198 @@
+﻿/* ===== Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+.seat-page {
+    background: #111;
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== Steps ===== */
+.seat-steps {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+    font-size: 14px;
+    color: #aaa;
+}
+
+    .seat-steps span.active {
+        color: #fff;
+        font-weight: 600;
+        position: relative;
+    }
+
+        .seat-steps span.active::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #4facfe;
+            border-radius: 2px;
+        }
+
+/* ===== Stage ===== */
+
+.stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px auto;
+    width: 160px; /* cố định chiều rộng */
+    height: 60px; /* cố định chiều cao */
+    border: 2px solid #fff;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 20px;
+    color: #fff;
+    background: transparent;
+    text-align: center;
+}
+
+
+/* FOH block */
+.foh {
+    background: #555;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    min-width: 100px;
+}
+
+/* Row layout */
+.seat-row {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+    gap: 12px;
+}
+
+/* Area block chung */
+.area {
+    min-width: 200px;
+    min-height: 100px;
+    border-radius: 12px;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+    /* Standing block */
+    .area.standing {
+        background: linear-gradient(135deg, #6a5af9, #d66efd);
+    }
+
+    /* Seated block */
+    .area.seated {
+        background: linear-gradient(135deg, #ff5f6d, #ffc371);
+    }
+
+    /* Khi chọn */
+    .area.selected {
+        border: 3px solid #00e0ff;
+        transform: scale(1.05);
+    }
+
+    /* Hover effect */
+    .area:hover {
+        opacity: 0.85;
+        transform: scale(1.03);
+    }
+
+/* ===== Ticket Pricing ===== */
+.ticket-pricing {
+    background: #1a1a1a;
+    margin: 40px auto; /* căn giữa */
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 800px; /* khống chế độ rộng */
+    width: 100%; /* vẫn responsive */
+}
+
+
+    .ticket-pricing h2 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        
+    }
+
+.info-bar {
+    display: flex;
+    gap: 30px;
+    font-size: 14px;
+    color: #bbb;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+/* Section tiêu đề */
+.pricing-section {
+    margin-bottom: 25px;
+}
+
+    .pricing-section h3 {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #fff;
+        margin-left: 350px;
+    }
+
+
+/* Dòng giá vé */
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px; 
+    font-size: 15px;
+    border-bottom: 1px solid #333;
+    transition: background 0.2s;
+    width: 100%; 
+}
+
+    .price-row:last-child {
+        border-bottom: none;
+    }
+
+    .price-row:hover {
+        background: #222;
+    }
+
+
+/* ===== Button ===== */
+.btn-primary {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 20px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.2s;
+}
+
+    .btn-primary:hover {
+        opacity: 0.9;
+    }

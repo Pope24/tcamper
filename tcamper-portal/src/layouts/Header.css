@@ -1,0 +1,263 @@
+﻿/* ================= BASE ================= */
+.header * {
+    box-sizing: border-box;
+}
+
+.header a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.header button {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}
+
+/* ================= WRAPPER ================= */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.header-container {
+    max-width: 1450px;
+    height: 64px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+}
+
+.header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* ================= LEFT: LOGO + SEARCH ================= */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo img {
+    height: 40px;
+    display: block;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 10px;
+    width: 320px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f3f4f6;
+}
+
+    .search input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-size: 14px;
+        color: #111827;
+    }
+
+        .search input::placeholder {
+            color: #6b7280;
+        }
+
+.search-btn {
+    width: 20px;
+    height: 20px;
+    border: none;
+    cursor: pointer;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") no-repeat center;
+}
+
+/* ================= NAV ================= */
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-link {
+    font-size: 14px;
+    color: #374151;
+    padding: 4px 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+    .nav-link:hover {
+        color: #111827;
+    }
+
+    .nav-link.active {
+        color: #2b6de7;
+        font-weight: 500;
+    }
+
+/* ================= ACTIONS ================= */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .actions > * {
+        height: 36px;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+/* pill email */
+.pill {
+    padding: 0 12px;
+    border: 1px solid #2b6de7;
+    border-radius: 18px;
+    background: #fff;
+    color: #1f55bb;
+    white-space: nowrap;
+}
+
+/* Buttons */
+.btn-outline {
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    color: #374151;
+    cursor: pointer;
+    white-space: nowrap; /* fix xuống dòng */
+}
+
+
+    .btn-outline:hover {
+        background: #f3f4f6;
+    }
+
+.btn-primary {
+    padding: 0 14px;
+    font-weight: 500;
+    color: #fff !important;
+    background: #2b6de7;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+    .btn-primary:hover {
+        background: #1f55bb;
+    }
+
+/* ================= ICON BUTTONS ================= */
+.icon-btn {
+    width: 36px;
+    border-radius: 50%;
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 16px;
+    transition: background-color 0.15s, transform 0.05s;
+}
+
+    .icon-btn:hover {
+        background: #ebedf0;
+    }
+
+    .icon-btn:active {
+        transform: translateY(1px);
+    }
+
+    .icon-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+/* Badge */
+.badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 700;
+    text-align: center;
+    background: #ef4444;
+    color: #fff;
+    border-radius: 999px;
+    border: 2px solid #fff;
+}
+
+/* ================= DROPDOWN ================= */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-toggle {
+    padding: 0 8px;
+    gap: 6px;
+    border-radius: 6px;
+    background: #f3f4f6;
+}
+
+.flag-icon {
+    width: 20px;
+    height: 14px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.dropdown-toggle .arrow {
+    font-size: 12px;
+    color: #444;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 110%;
+    right: 0;
+    min-width: 140px;
+    padding: 6px 0;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+    .dropdown-menu button {
+        width: 100%;
+        padding: 8px 12px;
+        border: none;
+        background: none;
+        text-align: left;
+        font-size: 14px;
+        color: #374151;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .dropdown-menu button:hover {
+            background: #f9fafb;
+        }

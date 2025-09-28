@@ -1,0 +1,73 @@
+﻿/* === OTP Modal === */
+.otp-overlay {
+    position: fixed; /* phủ toàn màn hình */
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000; /* cao hơn header/footer */
+}
+
+.otp-modal {
+    width: 520px;
+    max-width: 92vw;
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    position: relative;
+}
+
+.otp-close {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #eee;
+    border: 0;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+}
+
+.otp-title, .otp-desc {
+    text-align: center;
+}
+
+.otp-timer {
+    text-align: center;
+    font-weight: 600;
+    margin: 8px 0 12px;
+}
+
+.otp-inputs {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 12px 0 20px;
+}
+
+    .otp-inputs input {
+        width: 48px;
+        height: 56px;
+        text-align: center;
+        font-size: 22px;
+        border: 1.5px solid #d0d5dd;
+        border-radius: 8px;
+        outline: none;
+    }
+
+        .otp-inputs input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+        }
+
+.otp-resend {
+    display: block;
+    margin: 10px auto 0;
+    background: none;
+    border: 0;
+    color: #2563eb;
+    cursor: pointer;
+}

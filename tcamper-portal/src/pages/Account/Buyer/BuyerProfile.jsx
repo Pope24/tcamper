@@ -1,0 +1,192 @@
+﻿// src/pages/Account/Buyer/BuyerProfile.jsx
+import { NavLink } from "react-router-dom";
+import "../Account.css";
+import { FaTicketAlt, FaBookmark, FaHistory, FaExclamationCircle, FaTag, FaUser } from "react-icons/fa";
+
+/* ===== Mock data ===== */
+const USER = {
+    name: "Dương Minh Hằng",
+    avatar: "/sontung.png",
+    walletMasked: "*****đ",
+    notifCount: 4,
+};
+
+const ORDER_STEPS = [
+    "Camper xác nhận đơn",
+    "Đã trừ cọc 50%",
+    "Vé đang giao dịch",
+    "Giao dịch thành công",
+    "Xác nhận vé",
+    "Giao dịch hoàn tất",
+];
+
+const CURRENT_ORDER = {
+    createdAt: "26 tháng 6, 2025",
+    items: [
+        { tier: "XOAY TÍT MŨ STANDING", eventId: "XTM_L1", qty: 1, price: 1_999_000 },
+        { tier: "Phí camp", eventId: "", qty: 1, price: 500_000 },
+    ],
+};
+
+const OTHER_ORDER = {
+    createdAt: "26 tháng 6, 2025",
+    items: [
+        { tier: "HYERI’S FANMEETING TOUR 2025 HTR_Q4", eventId: "", qty: 1, price: 2_500_000 },
+        { tier: "Phí camp", eventId: "", qty: 1, price: 500_000 },
+    ],
+    doneStep: 4,
+};
+
+const LISTINGS = Array.from({ length: 6 }).map((_, i) => ({
+    id: `lst_${i}`,
+    title: "Xoay tròn Concert",
+    place: "Cung điền kinh Mỹ Đình, Hà Nội",
+    status: "Đang rao bán",
+    price: 1_500_000,
+    cover: "/Ve.png",
+}));
+
+/* ===== Helpers ===== */
+const vnd = (n) => (Number(n) || 0).toLocaleString("vi-VN") + "VND";
+
+function StepsRow({ active = 2 }) {
+    return (
+        <div className="steps-row">
+            {ORDER_STEPS.map((s, idx) => (
+                <div key={s} className={`step-chip ${idx <= active ? "done" : "disabled"}`}>
+                    <span className="dot"></span>
+                    <span>{s}</span>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+function OrderCard({ order, activeStep = 2 }) {
+    const subtotal = order.items.reduce((a, b) => a + b.price, 0);
+
+    return (
+        <div className="order-group">
+            {/* Panel theo dõi đơn */}
+            <section className="panel panel-track">
+                <div className="panel-head">
+                    <h3>Theo dõi đơn hàng của bạn</h3>
+                    <span className="muted">Tạo đơn {order.createdAt}</span>
+                </div>
+                <StepsRow active={activeStep} />
+            </section>
+
+            {/* Panel chi tiết đơn */}
+            <section className="panel panel-detail">
+                <h3>Đơn của bạn</h3>
+                <div className="order-table">
+                    <div className="row header">
+                        <div>Thông tin vé</div>
+                        <div className="right">Số lượng</div>
+                        <div className="right">Giá vé</div>
+                    </div>
+                    {order.items.map((it, i) => (
+                        <div key={i} className="row">
+                            <div>
+                                <div className="strong">{it.tier}</div>
+                                {it.eventId && <div className="muted">{it.eventId}</div>}
+                            </div>
+                            <div className="right">{String(it.qty).padStart(2, "0")}</div>
+                            <div className="right">{vnd(it.price)}</div>
+                        </div>
+                    ))}
+                </div>
+                <div className="order-total">
+                    <div className="label strong">Tổng cộng</div>
+                    <div className="value strong highlight">{vnd(subtotal)}</div>
+                </div>
+            </section>
+        </div>
+    );
+}
+
+
+
+export default function BuyerProfile() {
+    return (
+        <main className="account buyer-page">
+            <section className="account-layout">
+                {/* Sidebar trái */}
+                <aside className="account-sidebar">
+                    <div className="user-card">
+                        <img className="avatar" src={USER.avatar} alt={USER.name} />
+                        <div>
+                            <div className="hello">Xin chào</div>
+                            <div className="name">
+                                {USER.name} <span className="verified">✔</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <nav className="account-nav">
+                        <NavLink to="/account/orders" className={({ isActive }) => (isActive ? "active" : "")}>
+                            <FaTicketAlt className="icon" /> Vé đã mua <span className="badge">02</span>
+                        </NavLink>
+                        <NavLink to="/account/saved" className={({ isActive }) => (isActive ? "active" : "")}>
+                            <FaBookmark className="icon" /> Đã lưu
+                        </NavLink>
+                        <NavLink to="/account/wallet" className={({ isActive }) => (isActive ? "active" : "")}>
+                            <FaHistory className="icon" /> Lịch sử giao dịch
+                        </NavLink>
+                        <NavLink to="/account/claims" className={({ isActive }) => (isActive ? "active" : "")}>
+                            <FaExclamationCircle className="icon" /> Khiếu nại
+                        </NavLink>
+                        <NavLink to="/account/listings" className={({ isActive }) => (isActive ? "active" : "")}>
+                            <FaTag className="icon" /> Rao bán vé của bạn
+                        </NavLink>
+                        <NavLink to="/account/profile" className={({ isActive }) => (isActive ? "active" : "")}>
+                            <FaUser className="icon" /> Thông tin cá nhân
+                        </NavLink>
+                    </nav>
+                </aside>
+
+                {/* Nội dung phải */}
+                <section className="account-content">
+                    <section className="wallet-card gradient">
+                        <div className="wallet-left">
+                            <div className="title">Số dư ví TCamper</div>
+                            <div className="amount">{USER.walletMasked}</div>
+                        </div>
+                        <button className="btn-wallet">+ Nạp tiền</button>
+                    </section>
+
+                    <OrderCard order={CURRENT_ORDER} activeStep={2} />
+                    <OrderCard order={OTHER_ORDER} activeStep={OTHER_ORDER.doneStep} />
+
+                    <section className="panel">
+                        <h3>Vé rao bán của bạn</h3>
+                        <div className="listings-grid">
+                            {LISTINGS.map((it) => (
+                                <article key={it.id} className="listing-card">
+                                    <div className="cover">
+                                        <img src={it.cover} alt={it.title} loading="lazy" />
+                                    </div>
+                                    <div className="body">
+                                        <h4 className="title">{it.title}</h4>
+                                        <div className="meta">
+                                            <div className="place">{it.place}</div>
+                                            <div className="status">{it.status}</div>
+                                        </div>
+                                        <div className="price">
+                                            Giá bán <b>{vnd(it.price)}</b>
+                                        </div>
+                                        <div className="actions">
+                                            <NavLink className="btn-outline" to="/account/orders">
+                                                Tình trạng đơn hàng
+                                            </NavLink>
+                                        </div>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    </section>
+                </section>
+            </section>
+        </main>
+    );
+}

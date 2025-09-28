@@ -1,0 +1,242 @@
+﻿.home {
+    background-color: #f3f4f6; /* xám nhạt */
+    min-height: 100vh; /* đảm bảo luôn phủ hết màn hình */
+}
+
+body {
+    background-color: #f3f4f6; /* đồng bộ với .home */
+    margin: 0;
+}
+
+/* ===== Banner slider ===== */
+.banner {
+    position: relative;
+    width: 100%; /* full width */
+    margin: 24px 0;
+    height: 360px;
+    overflow: hidden;
+}
+
+.banner-track {
+    display: flex;
+    transition: transform 0.5s ease;
+    height: 100%;
+}
+
+.banner-item {
+    flex: 0 0 70%; /* mỗi ảnh chiếm 70% khung */
+    margin: 0 8px; /* khoảng cách giữa các ảnh */
+    border-radius: 12px;
+    overflow: hidden;
+    opacity: 0.6;
+    transform: scale(0.9);
+    transition: all 0.5s ease;
+}
+
+    .banner-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .banner-item.active {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+/* Arrows */
+.banner-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-size: 28px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2;
+}
+
+    .banner-arrow.left {
+        left: 10px;
+    }
+
+    .banner-arrow.right {
+        right: 10px;
+    }
+
+/* Dots indicator */
+.banner-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+    .dot.active {
+        background: #2b6de7;
+    }
+
+/* ===== Tabs ===== */
+.tabs {
+    display: flex;
+    gap: 32px;
+    margin: 20px auto; /* căn giữa */
+    max-width: 1290px; /* cùng độ rộng với grid */
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tab {
+    padding: 12px 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+    .tab.active {
+        color: #000;
+        font-weight: 600;
+        border-bottom: 2px solid #2b6de7;
+    }
+
+/* ===== Concert cards ===== */
+.concert-grid {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.concert-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer; /* ✅ để người dùng biết có thể click */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .concert-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12); /* ✅ hover có bóng nhẹ */
+    }
+
+.concert-cover {
+    height: 200px;
+    overflow: hidden;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+    .concert-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.3s ease;
+    }
+
+.concert-card:hover .concert-cover img {
+    transform: scale(1.05);
+}
+
+.concert-body {
+    padding: 12px;
+    background: #fff;
+}
+
+.concert-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    line-height: 1.4;
+}
+
+.price {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2b6de7;
+    margin: 0 0 8px;
+}
+
+.meta {
+    font-size: 13px;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+    .meta .date::before {
+        content: "📅";
+        margin-right: 4px;
+    }
+
+/* ===== Locations ===== */
+.locations {
+    max-width: 1160px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+.location-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.location-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e5e7eb;
+    height: 120px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .location-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+.location-title {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.location-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #111827;
+}

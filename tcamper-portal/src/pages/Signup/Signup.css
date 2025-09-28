@@ -1,0 +1,263 @@
+﻿.signup-page {
+    min-height: 100vh;
+    display: flex; /* đổi grid -> flex */
+    flex-direction: column; /* xếp dọc logo và card */
+    align-items: center; /* căn ngang giữa */
+    justify-content: center; /* căn dọc giữa màn hình */
+    gap: 20px; /* khoảng cách logo <-> card, chỉnh 12–24 tùy mắt */
+    padding: 24px;
+    background: linear-gradient(135deg, #b8d2ff 0%, #a9c9ff 32%, #ffffff 100%);
+}
+
+.login-logo {
+    margin: 0; /* bỏ absolute, để flex tự căn */
+}
+
+.logo-img {
+    height: 80px; /* chỉnh size logo */
+    object-fit: contain;
+    display: block;
+}
+/* Card tổng thể */
+.signup-card {
+    width: 440px;
+    max-width: 92vw;
+    background: #fff;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 18px 40px rgba(23,43,77,0.08), 0 2px 6px rgba(23,43,77,0.06);
+}
+/* Header: Đăng nhập + select vai trò */
+.signup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.signup-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    color: #0f172a; /* đen dịu */
+}
+
+.signup-role {
+    appearance: none;
+    border: 1px solid #3b82f6;
+    border-radius: 12px;
+    padding: 10px 38px 10px 14px;
+    font-size: 14px;
+    color: #2563eb;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center/18px;
+}
+
+    .sign-role:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(37,99,235,.18);
+    }
+/* ——— Section title ——— */
+.signup-section-title {
+    font-weight: 700;
+    margin: 12px 0 8px;
+    color: #111827;
+}
+/* ——— Input cơ bản (không icon) ——— */
+.signup-input-wrap {
+    position: relative;
+    margin-bottom: 12px;
+}
+.signup-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    padding: 12px 14px; /* không cần padding-left cho icon nữa */
+    border: 1px solid #e5e7eb; /* viền xám nhạt */
+    border-radius: 12px; /* bo tròn như ảnh */
+    background: #f3f4f6; /* nền xám nhạt */
+    font-size: 14px;
+    color: #111827;
+    outline: none;
+}
+    .signup-input::placeholder {
+        color: #9ca3af;
+    }
+
+    .signup-input:focus {
+        border-color: #cbd5e1;
+        background: #fff;
+    }
+/* ——— Input email có nút “Gửi mã” ——— */
+.signup-input-group {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.signup-input.with-button {
+    padding-right: 96px;
+}
+.signup-inline-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 32px;
+    padding: 0 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #d61f69;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+    .signup-inline-btn:hover {
+        background: rgba(214,31,105,.06);
+    }
+
+    .signup-inline-btn:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+/* ——— Hint dưới cùng ——— */
+.signup-hint {
+    font-size: 12px;
+    color: #6b7280;
+    margin: 6px 0 0;
+}
+/* Input không dùng icon trái */
+.signup-input.no-icon {
+    padding-left: 14px; /* bỏ chừa chỗ icon, giống ảnh */
+}
+/* Giữ style xám nhạt + bo tròn như các ô trên */
+.signup-input.no-icon {
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    height: 48px;
+    font-size: 14px;
+}
+    /* Hover/Focus nhẹ nhàng (tuỳ chọn, cho cảm giác giống ảnh) */
+    .signup-input.no-icon:focus {
+        background: #fff;
+        border-color: #cbd5e1;
+    }
+/* Khoảng cách các ô trong section mật khẩu */
+.signup-section .signup-input-wrap {
+    margin-bottom: 12px;
+}
+/* Gợi ý dưới cùng (giữ đồng bộ với phần trên) */
+.signup-hint {
+    font-size: 12px;
+    color: #6b7280;
+    margin: 6px 0 0;
+}
+/* Điều khoản */
+.signup-agree {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 14px;
+    font-size: 14px;
+}
+
+    .signup-agree input[type="checkbox"] {
+        accent-color: #2563eb; /* xanh dương */
+    }
+
+    .signup-agree a {
+        color: #2563eb;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .signup-agree a:hover {
+            text-decoration: underline;
+        }
+
+/* Nút đăng ký */
+.signup-button {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+    .signup-button:hover {
+        background: #1e4ed8;
+    }
+
+    .signup-button:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+/* Divider + Google */
+.signup-divider {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 12px;
+    color: #9ca3af;
+    font-size: 13px;
+    text-align: center;
+}
+
+    .signup-divider::before,
+    .signup-divider::after {
+        content: "";
+        height: 1px;
+        background: #e5e7eb;
+    }
+/* --- Nút Google chỉ icon G --- */
+.google-icon-btn {
+    width: 44px;
+    height: 44px;
+    margin: 4px auto 12px;
+    border-radius: 50%;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .15s ease;
+}
+
+    .google-icon-btn::before {
+        content: "";
+        width: 22px;
+        height: 22px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23FFC107' d='M43.6 20.5H42V20H24v8h11.3C33.6 32.4 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 3l5.7-5.7C33.4 6.1 28.9 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.5-.4-3.5z'/%3E%3Cpath fill='%23FF3D00' d='M6.3 14.7l6.6 4.8C14.5 16.2 18.9 12 24 12c3 0 5.7 1.1 7.8 3l5.7-5.7C33.4 6.1 28.9 4 24 4 16 4 9.2 8.6 6.3 14.7z'/%3E%3Cpath fill='%2304A' d='M24 44c5.1 0 9.6-1.9 13.1-5.1l-6.1-5c-2.1 1.6-4.8 2.6-7.8 2.6-5.1 0-9.5-3.3-11.1-7.8l-6.6 5C9.2 39.4 16 44 24 44z'/%3E%3Cpath fill='%2300A652' d='M43.6 20.5H42V20H24v8h11.3c-1.1 3.3-3.8 5.9-7.3 6.9l6.1 5C37.1 37.8 40 31.5 40 24c0-1.3-.1-2.5-.4-3.5z'/%3E%3C/svg%3E") center/22px 22px no-repeat;
+    }
+
+    .google-icon-btn:hover {
+        box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    }
+
+    .google-icon-btn:active {
+        transform: translateY(1px);
+    }
+/* Footer link */
+.signup-login-link {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #9ca3af; /* xám nhạt */
+}
+
+    .signup-login-link a {
+        color: #1e40af; /* xanh đậm */
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .signup-login-link a:hover {
+            text-decoration: underline;
+        }

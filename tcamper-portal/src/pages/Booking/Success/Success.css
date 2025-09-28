@@ -1,0 +1,205 @@
+﻿.success-hero {
+    background: linear-gradient(180deg, #6aa9ff, #5fa1ff 45%, #86b5ff);
+    color: #fff;
+    padding: 72px 16px 96px;
+    text-align: center;
+}
+.hero-icon {
+    margin-bottom: 16px;
+}
+    .hero-icon svg {
+        width: 72px;
+        height: 72px;
+        display: inline-block;
+        color: #fff; 
+    }
+.hero-title {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+.hero-subtitle {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 24px;
+}
+.hero-actions {
+    display: grid;
+    gap: 12px;
+    justify-content: center;
+}
+    .hero-actions .btn-outline,
+    .hero-actions .btn-primary {
+        display: block; 
+        width: min(380px, 90vw); 
+        box-sizing: border-box;
+        text-align: center;
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 14px;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+    }
+
+.btn-outline {
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+.btn-primary {
+    background: #1666d9;
+    color: #fff;
+}
+    .btn-outline:hover,
+    .btn-primary:hover {
+        filter: brightness(1.05);
+    }
+.recos-section {
+    background: #14161a;
+    color: #e9edf6;
+    padding: 28px 16px 64px;
+}
+/* Header */
+.recos-head {
+    max-width: 1120px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+    .recos-head h2 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 800;
+        color: #f6f8ff;
+    }
+    .recos-head .link {
+        color: #9fb9ff;
+        font-weight: 600;
+        text-decoration: none;
+    }
+        .recos-head .link:hover {
+            text-decoration: underline;
+        }
+/* Grid */
+.recos-grid {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile */
+    gap: 16px;
+}
+@media (min-width: 640px) {
+    .recos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    /* Tablet */
+}
+@media (min-width: 1024px) {
+    .recos-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    /* Laptop/Desktop */
+}
+/* Card */
+.reco-card {
+    background: #1a1e24;
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: .2s ease;
+}
+    .reco-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(0,0,0,.2);
+        border-color: rgba(111,149,255,.28);
+    }
+.reco-cover {
+    position: relative;
+    aspect-ratio: 16/9;
+}
+
+    .reco-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+/* Cover + Tag */
+.reco-card {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.reco-cover {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+}
+
+    .reco-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+.reco-tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: #3b82f6;
+    border-radius: 8px 0 8px 0; /* 👈 bo góc trên trái + dưới phải */
+}
+
+/* Body */
+.reco-body {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* giảm khoảng cách */
+}
+
+
+.reco-title {
+    margin: 0;
+    font-size: 15px; 
+    font-weight: 700; 
+    color: #fff; 
+    text-transform: none; 
+}
+
+.reco-price {
+    color: #1d4ed8; /* xanh dương đậm */
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.reco-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #9ca3af; /* xám nhạt */
+}
+
+    .reco-meta .reco-date::before {
+        content: "📅";
+        margin-right: 4px;
+    }
+
+/* Hover nhẹ */
+.reco-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+.reco-actions {
+    display: none;
+}
