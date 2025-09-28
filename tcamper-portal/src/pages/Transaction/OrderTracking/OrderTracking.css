@@ -1,0 +1,208 @@
+﻿/* ================== ORDER PAGE ================== */
+.order-page {
+    padding: 20px;
+    background: #f3f4f6;
+    min-height: 100vh;
+}
+
+/* ================== ORDER HEADER ================== */
+.order-header {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* hàng trên cùng: tiêu đề + địa điểm */
+.order-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+    .order-header-top h2 {
+        font-size: 20px;
+        font-weight: bold;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+.order-location {
+    font-size: 14px;
+    color: #555;
+    white-space: nowrap;
+    margin: 0;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.order-meta p {
+    margin: 6px 0;
+    line-height: 1.5;
+    font-size: 14px;
+    color: #333;
+}
+
+.order-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1976d2;
+    color: #fff;
+    padding: 12px 20px; /* 👈 giảm padding cho gọn */
+    border-radius: 6px;
+    margin-top: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 60px; /* 👈 chiều cao tối thiểu, tránh quá dẹt */
+}
+
+    .order-status .status {
+        font-size: 15px; /* 👈 nhỏ hơn một chút */
+        font-weight: 600;
+    }
+
+    .order-status .deposit-wrap {
+        text-align: right;
+    }
+
+    .order-status .deposit {
+        font-size: 17px; /* 👈 vừa hơn, không quá to */
+        font-weight: bold;
+        line-height: 1.2;
+    }
+
+    .order-status .deposit-note {
+        font-size: 12px;
+        font-weight: normal;
+        opacity: 0.9;
+        margin-top: 2px;
+        line-height: 1.2;
+    }
+/* Step container */
+.order-step {
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+}
+
+    /* Step done (màu xanh) */
+    .order-step.done {
+        background: #1976d2;
+        color: #fff;
+    }
+
+    /* Step pending (màu xám nhạt) */
+    .order-step.pending {
+        background: #e0e0e0;
+        color: #555;
+    }
+
+/* Header */
+.step-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Tiêu đề */
+.step-info h4 {
+    font-size: 14px;
+    margin: 0 0 4px;
+    font-weight: 600;
+}
+
+/* Mô tả */
+.step-info p {
+    font-size: 12px;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Status icon */
+.step-status {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.order-step.done .step-status {
+    background: #fff;
+    color: #1976d2;
+}
+
+/* Upload list */
+.step-uploads {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Upload ảnh */
+.upload-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+
+/* Nút upload */
+.upload-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    border: 1px dashed currentColor;
+    background: transparent;
+    font-size: 22px;
+    font-weight: bold;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 1; /* fix dấu + nằm giữa */
+    padding: 0;
+}
+    .upload-btn:hover {
+        background: rgba(255, 255, 255, 0.15); /* xanh thì hover nhạt, xám thì hover trắng mờ */
+    }
+/* ================== ORDER FOOTER ================== */
+.order-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.go-wallet {
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+    .go-wallet:hover {
+        background: #1565c0;
+        transform: translateY(-2px);
+    }
+
+    .go-wallet:active {
+        background: #0d47a1;
+        transform: translateY(0);
+    }

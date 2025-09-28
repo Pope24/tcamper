@@ -1,0 +1,417 @@
+﻿/* ================== LAYOUT CHUNG ================== */
+.account {
+    background: #f3f4f6;
+    min-height: 100vh;
+    padding: 24px 0;
+}
+
+.account-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-top: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.account-sidebar {
+    width: 240px;
+    background: transparent;
+    border-right: 1px solid #e5e7eb;
+    padding: 16px;
+}
+
+.account-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ================== USER CARD ================== */
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+    .user-card .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .user-card .hello {
+        font-size: 13px;
+        color: #6b7280;
+    }
+
+    .user-card .name {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .user-card .verified {
+        color: #22c55e;
+        font-size: 14px;
+    }
+
+/* ================== NAVIGATION ================== */
+.account-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .account-nav a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        color: #374151;
+        font-size: 14px;
+        text-decoration: none;
+        border-radius: 0; 
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+        .account-nav a .icon {
+            flex-shrink: 0;
+            font-size: 16px;
+            width: 18px;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        .account-nav a:hover {
+            background: #e5e7eb;
+        }
+
+        .account-nav a.active {
+            background: #2563eb;
+            color: #fff;
+            font-weight: 600;
+        }
+
+            .account-nav a.active .icon {
+                color: #fff;
+            }
+
+    .account-nav .badge {
+        background: #ef4444;
+        color: #fff;
+        font-size: 12px;
+        padding: 2px 6px;
+        border-radius: 999px;
+    }
+
+/* ================== PANEL (KHUNG) ================== */
+.panel {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+    .panel h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+.panel-head {
+    margin-bottom: 12px;
+}
+
+.muted {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.strong {
+    font-weight: 600;
+}
+
+.highlight {
+    color: #2563eb;
+}
+
+/* ================== WALLET CARD ================== */
+.wallet-card.gradient {
+    background: linear-gradient(90deg, #ff66a3, #2563eb); /* hồng tươi -> xanh lam */
+    color: #fff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.wallet-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.wallet-card .title {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.95;
+}
+
+.wallet-card .amount {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Nút riêng cho wallet */
+.btn-wallet {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+    .btn-wallet:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+
+
+/* ================== STEPS ROW ================== */
+.steps-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.step-chip {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    transition: 0.2s;
+}
+
+    .step-chip .dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 2px solid currentColor;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        background: #fff;
+    }
+
+    /* Bước đã hoàn thành */
+    .step-chip.done {
+        background: #2563eb;
+        color: #fff;
+    }
+
+        .step-chip.done .dot {
+            background: #fff;
+            color: #2563eb;
+            font-weight: bold;
+            border-color: #fff;
+        }
+
+            .step-chip.done .dot::after {
+                content: "✔";
+                font-size: 14px;
+                line-height: 1;
+            }
+
+    /* Bước chưa hoàn thành */
+    .step-chip.disabled {
+        background: #e5e7eb;
+        color: #6b7280;
+    }
+
+        .step-chip.disabled .dot {
+            border-color: #9ca3af;
+            background: #f3f4f6;
+        }
+
+/* ================== ORDER TABLE ================== */
+.order-table {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+    .order-table .row {
+        display: grid;
+        grid-template-columns: 1fr 80px 120px;
+        padding: 10px 12px;
+        border-bottom: 1px solid #e5e7eb;
+        align-items: center;
+    }
+
+        .order-table .row.header {
+            background: transparent;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .order-table .row:last-child {
+            border-bottom: none;
+        }
+
+    .order-table .right {
+        text-align: right;
+    }
+.order-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px; 
+}
+
+/* ================== ORDER TOTAL ================== */
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+    .order-total .value {
+        color: #2563eb;
+    }
+
+/* ================== LISTINGS ================== */
+.listings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* nhỏ gọn hơn */
+    gap: 16px;
+}
+
+.listing-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px; /* bo nhẹ */
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+    .listing-card:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .listing-card .cover img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover; /* cắt cho vừa khung */
+    }
+
+    .listing-card .body {
+        padding: 10px; /* gọn hơn */
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .listing-card .title {
+        font-size: 14px; /* nhỏ lại cho cân đối */
+        font-weight: 600;
+        margin: 0;
+        color: #111;
+    }
+
+    .listing-card .meta .place {
+        font-size: 12px;
+        color: #6b7280;
+    }
+
+    .listing-card .meta .status {
+        font-size: 12px; /* nhỏ lại */
+        color: #2563eb;
+        font-weight: 500;
+    }
+
+    .listing-card .price {
+        font-size: 13px;
+        color: #111;
+    }
+
+        .listing-card .price b {
+            font-size: 14px;
+            color: #2563eb;
+            margin-left: 4px;
+        }
+
+    .listing-card .actions {
+        margin-top: 6px; /* giảm khoảng cách */
+    }
+
+    /* Nút trạng thái đơn hàng */
+    .listing-card .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 10px; /* giảm trên-dưới và trái-phải */
+        border: 1px solid #60a5fa;
+        border-radius: 9999px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #3b82f6;
+        background: #fff;
+        text-decoration: none;
+        transition: 0.2s;
+        line-height: 1; /* chữ vừa khít, không bị dày thêm */
+    }
+
+
+
+        .listing-card .btn-outline:hover {
+            background: #3b82f6;
+            color: #fff;
+        }
+
+/* ================== BUTTONS CHUNG ================== */
+
+
+.btn-primary {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    .btn-primary:hover {
+        background: #1d4ed8;
+    }

@@ -1,25 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+﻿// src/App.jsx
+import { useEffect } from "react";
+import { RouterProvider } from "react-router-dom";
+import router from "./routes/AppRouter";
+import { BookingProvider } from "./context/BookingContext";
+import { setAuth } from "./utils/auth";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+export default function App() {
+    useEffect(() => {
+        // Nếu chưa có user trong localStorage/sessionStorage thì fake login
+        if (!localStorage.getItem("user") && !sessionStorage.getItem("user")) {
+            setAuth({
+                user: { email: "abc@gmail.com", role: "camper" }, // 👈 đổi thành "buyer" hoặc "camper" để test
+                token: "demo-token",
+                remember: true,
+            });
+        }
+    }, []);
+
+    return (
+        <BookingProvider>
+            <RouterProvider router={router} />
+        </BookingProvider>
+    );
 }
-
-export default App;

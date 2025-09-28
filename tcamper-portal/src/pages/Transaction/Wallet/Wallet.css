@@ -1,0 +1,146 @@
+﻿/* ================== WALLET PAGE ================== */
+.wallet-page {
+    min-height: 100vh;
+    background: #0d47a1; /* nền xanh đậm */
+    color: #fff;
+    padding: 20px;
+    font-family: sans-serif;
+}
+
+/* --- Header --- */
+.wallet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1565c0;
+    padding: 12px 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+    .wallet-header h2 {
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .wallet-header .back-btn {
+        background: transparent;
+        border: none;
+        color: #fff;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    .wallet-header .logo {
+        font-weight: bold;
+    }
+
+/* --- Content Layout --- */
+.wallet-content {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* --- Balance Card --- */
+.wallet-balance-card {
+    background: transparent; /* bỏ màu xanh đặc */
+    border: 1px solid rgba(255, 255, 255, 0.4); /* viền sáng mờ */
+    border-radius: 8px;
+    padding: 20px;
+    min-width: 260px;
+    max-width: 320px;
+    color: #fff;
+}
+
+.wallet-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.wallet-balance {
+    font-size: 28px; /* chữ to hơn */
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+/* Nút hành động */
+.wallet-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.wallet-btn {
+    flex: 1;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+    .wallet-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: #fff;
+    }
+
+.wallet-deposit-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+    .wallet-deposit-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: #fff;
+    }
+
+
+/* --- Menu --- */
+.wallet-menu {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 260px;
+}
+
+.wallet-menu-item {
+    background: #1976d2;
+    padding: 14px 16px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+    .wallet-menu-item:hover {
+        background: #1565c0;
+    }
+
+    .wallet-menu-item .arrow {
+        font-weight: bold;
+    }
