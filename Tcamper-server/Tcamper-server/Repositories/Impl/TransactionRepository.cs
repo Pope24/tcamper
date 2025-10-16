@@ -26,7 +26,6 @@ namespace Tcamper_server.Repositories.Impl
         {
             return await _dbContext.Transactions
                 .Where(t => t.Code.Contains(search) && t.PayerId == userId)
-                .Include(t => t.Payer)
                 .ToListAsync();
         }
 
