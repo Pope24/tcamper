@@ -1,16 +1,10 @@
 ﻿// src/pages/Account/Buyer/BuyerProfile.jsx
+import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import "../Account.css";
 import { FaTicketAlt, FaBookmark, FaHistory, FaExclamationCircle, FaTag, FaUser, FaLongArrowAltDown, FaArrowAltCircleRight } from "react-icons/fa";
-import { logout } from "../../../api/api";
+import { logout, getUserById } from "../../../api/api";
 
-/* ===== Mock data ===== */
-const USER = {
-    name: "Dương Minh Hằng",
-    avatar: "/sontung.png",
-    walletMasked: "*****đ",
-    notifCount: 4,
-};
 
 const ORDER_STEPS = [
     "Camper xác nhận đơn",
@@ -109,17 +103,47 @@ function OrderCard({ order, activeStep = 2 }) {
 
 
 export default function BuyerProfile() {
+    const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    useEffect(() => {
+        const fetchUserData = async () => {
+            try {         
+                const userString = localStorage.getItem('user');
+                const userObject = JSON.parse(userString);
+                const userId = 'dbc4253a-bc0f-4a8b-a3fe-c4f9edb3911d'; 
+                const response = await getUserById(userId);
+                setUser(response.data); 
+            } catch (err) {
+                setError("Không thể tải dữ liệu người dùng.");
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchUserData(); 
+    }, []);
+    console.log(user);
+    if (loading) {
+        return <div>Đang tải dữ liệu...</div>;
+    }
+    if (error) {
+        return <div>Lỗi: {error}</div>;
+    }
+    if (!user) {
+        return <div>Không tìm thấy thông tin người dùng.</div>
+    }
     return (
         <main className="account buyer-page">
             <section className="account-layout">
                 {/* Sidebar trái */}
                 <aside className="account-sidebar">
                     <div className="user-card">
-                        <img className="avatar" src={USER.avatar} alt={USER.name} />
+                        <img className="avatar" src={user.avatar} alt={user.displayName} />
                         <div>
                             <div className="hello">Xin chào</div>
                             <div className="name">
-                                {USER.name} <span className="verified">✔</span>
+                                {user.displayName} <span className="verified">✔</span>
                             </div>
                         </div>
                     </div>
@@ -160,7 +184,7 @@ export default function BuyerProfile() {
                     <section className="wallet-card gradient">
                         <div className="wallet-left">
                             <div className="title">Số dư ví TCamper</div>
-                            <div className="amount">{USER.walletMasked}</div>
+                            <div className="amount">{user.balance}</div>
                         </div>
                         <button className="btn-wallet">+ Nạp tiền</button>
                     </section>
