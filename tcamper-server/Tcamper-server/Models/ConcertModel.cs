@@ -11,6 +11,7 @@ namespace Tcamper_server.Models
         public EStatusConcert StatusConcert { get; set; }
         public string StatusConcertName { get; set; }
         public string Address { get; set; }
+        public DateTime EventOpenTime { get; set; }
         public DateTime OpenTime { get; set; }
         public ECategoryConcert Category { get; set; }
         public string? CategoryName { get; set; }

@@ -135,12 +135,12 @@
     }
 
 .info-bar {
-    display: flex;
+    /* display: flex; */
     gap: 30px;
     font-size: 14px;
     color: #bbb;
     margin-bottom: 25px;
-    flex-wrap: wrap;
+    /* flex-wrap: wrap; */
 }
 
 /* Section tiêu đề */

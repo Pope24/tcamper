@@ -1,7 +1,7 @@
-﻿// src/components/OTPModal.jsx
+﻿// src/components/ConfirmPaymentModal.jsx
 import { useEffect, useMemo, useRef, useState } from "react";
 
-export default function OTPModal({ open, onClose, onSuccess, length = 6, ttlSec = 300 }) {
+export default function ConfirmPaymentModal({ open, onClose, onSuccess, length = 6, ttlSec = 300 }) {
     const [vals, setVals] = useState(Array(length).fill(""));
     const [left, setLeft] = useState(ttlSec);
     const refs = useRef([]);

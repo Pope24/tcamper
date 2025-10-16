@@ -9,10 +9,10 @@ namespace Tcamper_server.Models
         public string Id { get; set; }
         public string NameSeat { get; set; }
         public int PriorityOrder { get; set; }
+        public bool IsFOH { get; set; }
         public ETypeSeat TypeSeat { get; set; }
         public string? TypeSeatName { get; set; }
         public decimal Price { get; set; }
         public string ConcertId { get; set; }
-        public ConcertEntity? Concert { get; set; }
     }
 }

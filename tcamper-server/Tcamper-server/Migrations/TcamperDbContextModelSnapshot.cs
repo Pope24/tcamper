@@ -182,9 +182,12 @@ namespace Tcamper_server.Migrations
                     b.Property<int>("StepBooking")
                         .HasColumnType("integer");
 
-                    b.Property<string>("TicketId")
+                    b.Property<string>("TicketIds")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("jsonb");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("numeric");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -194,8 +197,6 @@ namespace Tcamper_server.Migrations
                     b.HasIndex("CamperId");
 
                     b.HasIndex("OrdererId");
-
-                    b.HasIndex("TicketId");
 
                     b.ToTable("Bookings");
                 });
@@ -264,6 +265,9 @@ namespace Tcamper_server.Migrations
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<DateTime>("EventOpenTime")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("ImageUrl")
                         .IsRequired()
@@ -357,6 +361,9 @@ namespace Tcamper_server.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<bool>("IsFOH")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("MetadataJson")
                         .HasColumnType("text");
 
@@ -397,6 +404,9 @@ namespace Tcamper_server.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Metadata")
+                        .HasColumnType("jsonb");
 
                     b.Property<string>("MetadataJson")
                         .HasColumnType("text");
@@ -581,17 +591,9 @@ namespace Tcamper_server.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Tcamper_server.Entities.TicketEntity", "Ticket")
-                        .WithMany()
-                        .HasForeignKey("TicketId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("Camper");
 
                     b.Navigation("Orderer");
-
-                    b.Navigation("Ticket");
                 });
 
             modelBuilder.Entity("Tcamper_server.Entities.ComplaintEntity", b =>

@@ -12,7 +12,8 @@ namespace Tcamper_server.Mappers
                 .ForMember(dest => dest.TypeSeatName,
                            opt => opt.MapFrom(src => EnumHelper.GetDescription(src.TypeSeat)));
 
-            CreateMap<TicketModel, TicketEntity>();
+            CreateMap<TicketModel, TicketEntity>()
+                .ForMember(dest => dest.Concert, opt => opt.Ignore());
         }
     }
 }

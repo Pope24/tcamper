@@ -4,12 +4,12 @@ import { Link, useNavigate } from "react-router-dom";
 import "./CampRequest.css";
 import { useBooking } from "../../../context/BookingContext";
 import api from "../../../api/api";
+import { getCurrentUser } from "../../../utils/auth";
 
 export default function CampRequest() {
     const nav = useNavigate();
     const { seats, info, camper, total = 0 } = useBooking();
-
-    const CAMP_FEE = 500_000;
+    const user = getCurrentUser();
 
     const vndFmt = useMemo(
         () => new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }),
@@ -20,32 +20,32 @@ export default function CampRequest() {
     // Tổng cộng (tiền vé + phí camp)
     const grandTotal = useMemo(() => {
         const ticket = Number(total) || 0;
-        return ticket + CAMP_FEE;
+        return ticket + camper.metadata.fee;
     }, [total]);
 
-    // Gọi API khi thanh toán
     const onPay = useCallback(async () => {
-        try {
-            const payload = {
-                seats,
-                info,
-                camper,
-                campFee: CAMP_FEE,
-                total,
-                grandTotal,
-            };
+  try {
+    const payload = {
+      ticketIds: seats.map(s => s.id),
+      camperId: camper.id,
+      ordererId: user.id,
+      feeCamp: camper.metadata.fee,
+      totalPrice: grandTotal,
+      stepBooking: 0,
+      isPaid: false
+    };
 
-            console.log("📤 Sending booking payload:", payload);
-            const res = await api.post("/booking", payload);
-            console.log("✅ Booking created:", res.data);
+    console.log("📤 Sending booking payload:", payload);
+    const res = await api.post("/booking", payload);
+    console.log("✅ Booking created:", res.data);
 
-            // Nếu thành công thì đi đến trang payment
-            nav("/booking/payment");
-        } catch (err) {
-            console.error("❌ Booking API error:", err);
-            alert("Có lỗi khi tạo booking, vui lòng thử lại.");
-        }
-    }, [seats, info, camper, total, grandTotal, nav]);
+    nav("/booking/payment");
+  } catch (err) {
+    console.error("❌ Booking API error:", err);
+    alert("Có lỗi khi tạo booking, vui lòng thử lại.");
+  }
+}, [seats, camper, nav]);
+
 
     return (
         <main className="booking request-page">
@@ -69,26 +69,23 @@ export default function CampRequest() {
                 <aside className="panel camper-card">
                     <div className="panel-head">
                         <h3>Thông tin camper</h3>
-                        <Link to="/booking/camper-choice" className="link-change">
-                            Chọn camper khác
-                        </Link>
                     </div>
 
                     <div className="camper-profile clean">
                         <div className="info">
-                            <div className="name">{camper?.name || "—"}</div>
+                            <div className="name">{camper?.displayName || "—"}</div>
                             <div className="meta">
                                 <div className="row">
-                                    <span className="label">Mã khách hàng:</span>
-                                    <span className="value">{info?.customerCode || "—"}</span>
-                                </div>
-                                <div className="row">
-                                    <span className="label">SDT:</span>
-                                    <span className="value">{info?.phone || "—"}</span>
-                                </div>
-                                <div className="row">
                                     <span className="label">Email:</span>
-                                    <span className="value">{info?.email || "—"}</span>
+                                    <span className="value">{camper?.email || "—"}</span>
+                                </div>
+                                <div className="row">
+                                    <span className="label">Phí camp:</span>
+                                    <span className="value">{camper.metadata.fee.toLocaleString("vi-VN") + " VND" || "—"}</span>
+                                </div>
+                                <div className="row">
+                                    <span className="label">Đánh giá:</span>
+                                    <span className="value">{camper.metadata.rating + "⭐"|| "—"}</span>
                                 </div>
                             </div>
 
@@ -108,9 +105,6 @@ export default function CampRequest() {
                     <section className="order-section">
                         <div className="section-head">
                             <h4>Thông tin cá nhân</h4>
-                            <Link to="/booking/info" className="link-change">
-                                Chỉnh sửa thông tin cá nhân
-                            </Link>
                         </div>
                         <div className="grid two-cols">
                             <div>
@@ -118,8 +112,8 @@ export default function CampRequest() {
                                 <div className="value">{info?.fullName || "—"}</div>
                             </div>
                             <div>
-                                <div className="label">Mã khách hàng:</div>
-                                <div className="value">{info?.customerCode || "—"}</div>
+                                <div className="label">ID khách hàng:</div>
+                                <div className="value">{info?.id || "—"}</div>
                             </div>
                             <div>
                                 <div className="label">SDT:</div>
@@ -180,7 +174,7 @@ export default function CampRequest() {
                                     </div>
                                 </div>
                                 <div className="cell right">01</div>
-                                <div className="cell right">{formatVND(CAMP_FEE)}</div>
+                                <div className="cell right">{formatVND(camper.metadata.fee)}</div>
                             </div>
                         </div>
                     </section>
@@ -196,10 +190,7 @@ export default function CampRequest() {
             </section>
 
             {/* Thanh hành động dưới */}
-            <section className="request-actions-bar">
-                <Link to="/booking/camper-choice" className="btn-secondary">
-                    Quay lại
-                </Link>
+            <section className="request-actions-bar container">
                 <button className="btn-primary" onClick={onPay}>
                     Thanh toán
                 </button>

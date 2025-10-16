@@ -71,7 +71,7 @@ export default function CamperChoice() {
 
     // gọi API lấy danh sách camper
     useEffect(() => {
-        api.get("/campers")
+        api.get("/user/campers")
             .then((res) => {
                 console.log("✅ API campers:", res.data);
                 setCampers(res.data);
@@ -84,6 +84,7 @@ export default function CamperChoice() {
 
     const choose = (c) => {
         setSelected(c.id);
+        console.log(c);
         setCamper(c); // lưu vào context
     };
 
@@ -122,21 +123,21 @@ export default function CamperChoice() {
                         <div className="camper-body">
                             {/* Header: Tên + bookmark */}
                             <div className="camper-header">
-                                <h3 className="camper-name">{c.name}</h3>
+                                <h3 className="camper-name">{c.displayName}</h3>
                                 <span className="bookmark">🔖</span>
                             </div>
 
                             {/* Meta info: lượt camp + rating cùng dòng */}
                             <ul className="camper-meta">
                                 <li>
-                                    Lượt camp {c.jobs}
-                                    <span className="camper-rating">★ {c.rating}</span>
+                                    Lượt camp {c.metadata.timeCamp}
+                                    <span className="camper-rating">★ {c.metadata.rating}</span>
                                 </li>
-                                <li>Tỉ lệ thành công {c.successRate}%</li>
+                                <li>Tỉ lệ thành công {c.metadata.rate}%</li>
                             </ul>
 
                             <div className="camper-fee">
-                                Phí dịch vụ <b>{c.fee.toLocaleString("vi-VN")} VND</b>
+                                Phí dịch vụ <b>{c.metadata.fee.toLocaleString("vi-VN")} VND</b>
                             </div>
 
                             <div className="camper-actions">

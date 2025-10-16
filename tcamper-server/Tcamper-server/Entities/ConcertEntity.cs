@@ -9,6 +9,7 @@ namespace Tcamper_server.Entities
         public string Title { get; set; }
         public EStatusConcert StatusConcert { get; set; }
         public string Address { get; set; }
+        public DateTime EventOpenTime { get; set; } = DateTime.Now;
         public DateTime OpenTime { get; set; }
         public ECategoryConcert Category { get; set; }
         public ETypeConcert Type { get; set; }

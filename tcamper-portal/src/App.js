@@ -4,22 +4,24 @@ import { RouterProvider } from "react-router-dom";
 import router from "./routes/AppRouter";
 import { BookingProvider } from "./context/BookingContext";
 import { setAuth } from "./utils/auth";
+import { LoadingProvider, useLoading } from "./context/LoadingContext";
+import { injectLoadingHandler } from "./api/api";
+
+function AppWrapper() {
+    const { setLoading } = useLoading();
+
+    injectLoadingHandler(setLoading);
+
+    return <RouterProvider router={router} />;
+}
+
 
 export default function App() {
-    useEffect(() => {
-        // Nếu chưa có user trong localStorage/sessionStorage thì fake login
-        if (!localStorage.getItem("user") && !sessionStorage.getItem("user")) {
-            setAuth({
-                user: { email: "abc@gmail.com", role: "camper" }, // 👈 đổi thành "buyer" hoặc "camper" để test
-                token: "demo-token",
-                remember: true,
-            });
-        }
-    }, []);
-
     return (
         <BookingProvider>
-            <RouterProvider router={router} />
+            <LoadingProvider>
+                <AppWrapper />
+            </LoadingProvider>
         </BookingProvider>
     );
 }

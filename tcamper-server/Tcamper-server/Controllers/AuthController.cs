@@ -102,6 +102,7 @@ namespace Tcamper_server.Controllers
                         id = user.Id,
                         avatar = user.Avatar,
                         email = user.Email,
+                        user.Balance,
                         redirectUrl = user.Role == ERole.Admin ? "/Admin/Dashboard" : "/Home"
                     });
                 }

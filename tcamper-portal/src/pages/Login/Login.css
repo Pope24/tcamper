@@ -39,7 +39,8 @@
 .login-title {
     margin: 0;
     font-size: 28px;
-    font-weight: 800;
+    font-weight: 700;
+    font-family: system-ui;
     color: #0f172a; /* đen dịu */
 }
 

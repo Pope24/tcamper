@@ -2,69 +2,83 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Payment.css";
-import OTPModal from "../../../components/OTPModal";
+import ConfirmPaymentModal from "../../../components/ConfirmPaymentModal";
 import api from "../../../api/api";
+import { useBooking } from "../../../context/BookingContext";
 
-const mockEvent = {
-    title: "XOAY TRÒN CONCERT [HOÀNG DŨNG]",
-    venue: "Cung Điền Kinh Mỹ Đình, Hà Nội",
-    address: "Khu đô thị Mỹ Đình, phường Cầu Diễn, Nam Từ Liêm, Hà Nội",
-    date: "02 tháng 8, 2025",
-    openSale: "09 tháng 7, 2025",
-};
 const mockSeat = { tier: "XOAY TÍT MŨ STANDING", eventId: "XTM_L1", qty: 1, price: 1_999_000 };
 const CAMP_FEE = 500_000;
 const payMethods = [
-    { id: "wallettc", label: "Số dư ví TCamper", note: "(2.700.000đ)" },
-    { id: "vnpay", label: "Thanh toán qua VNPAY", note: "Quét mã QR để thanh toán" },
-    { id: "card", label: "Credit/Debit Card", note: "Thêm thẻ mới" },
+    { id: "wallettc", label: "Số dư ví TCamper", note: "Trừ vào số dư ví" },
+    { id: "vnpay", label: "Thanh toán qua ngân hàng", note: "Quét mã QR để thanh toán" }
 ];
 
 const fmtVND = (n) => (Number(n) || 0).toLocaleString("vi-VN") + " VND";
 
 export default function Payment() {
     const nav = useNavigate();
+    const { seats, setSeats, info, setInfo, camper, setCamper, campRequest, setCampRequest, total, concertChosen, setConcertChosen } = useBooking();
     const [method, setMethod] = useState("");
     const [coupon, setCoupon] = useState("");
     const [left, setLeft] = useState(15 * 60);
-    const [showOTP, setShowOTP] = useState(false);
+    const [showConfirm, setShowConfirm] = useState(false);
     const [loading, setLoading] = useState(false);
-
+    const [user, setUser] = useState(null);
+    const [error, setError] = useState(null);
     const ticketTotal = mockSeat.price * mockSeat.qty;
     const grandTotal = useMemo(() => ticketTotal + CAMP_FEE, [ticketTotal]);
     const mm = String(Math.floor(left / 60)).padStart(2, "0");
     const ss = String(left % 60).padStart(2, "0");
 
     useEffect(() => {
+        console.log(seats);
+        console.log(info);
+        console.log(camper);
+        const fetchUser = async () => {
+            try {
+                const userId = JSON.parse(localStorage.getItem("user")).id;
+                const res = await api.get('/user/' + userId);
+                setUser(res.data);
+            } catch (error) {
+                console.error("Lỗi khi fetch user:", error);
+            }
+        };
+
+        fetchUser();
         const t = setInterval(() => setLeft((s) => (s > 0 ? s - 1 : 0)), 1000);
         return () => clearInterval(t);
     }, []);
 
     const onPay = () => {
+        if (error) return;
         if (!method) return alert("Vui lòng chọn phương thức thanh toán.");
-        setShowOTP(true);
+        setShowConfirm(true);
     };
 
-    const onOtpSuccess = async (code) => {
-        setShowOTP(false);
-        setLoading(true);
+    const handleConfirmPayment = async () => {
         try {
-            const payload = {
-                method,
-                coupon: coupon || null,
-                otp: code,
-                seat: mockSeat,
-                campFee: CAMP_FEE,
-                total: grandTotal,
+            setLoading(true);
+            const body = {
+                userId: user.id,
+                // bookingId: bookingId,       
+                type: 2,
+                amount: grandTotal,
+                description: "Thanh toán đặt vé",
             };
-            const res = await api.post("/payment", payload);
-            console.log("✅ Payment success:", res.data);
-            nav("/booking/success");
-        } catch (err) {
-            console.error("❌ Payment API error:", err.message);
-            alert("Thanh toán thất bại. Vui lòng thử lại.");
+            const res = await api.post("/payment", body);
+
+            const payUrl = res.data?.payUrl || res.data?.url || res.data;
+
+            if (payUrl) {
+                window.location.href = payUrl;
+            } else {
+                alert("Không tìm thấy link thanh toán trong phản hồi!");
+            }
+        } catch (e) {
+            console.error(e);
         } finally {
             setLoading(false);
+            setShowConfirm(false);
         }
     };
 
@@ -85,11 +99,19 @@ export default function Payment() {
 
             <section className="event-header">
                 <div className="event-info">
-                    <h2 className="event-title">{mockEvent.title}</h2>
-                    <div className="event-where">{mockEvent.venue}<br />{mockEvent.address}</div>
+                    <h2 className="event-title">{concertChosen.title}</h2>
+                    <div className="event-where">{concertChosen.address}</div>
                     <div className="event-when">
-                        <div><b>Ngày diễn ra</b>: {mockEvent.date}</div>
-                        <div><b>Ngày mở bán</b>: {mockEvent.openSale}</div>
+                        <div><b>Ngày diễn ra</b>: {new Date(concertChosen.eventOpenTime).toLocaleDateString("vi-VN", {
+                            day: "2-digit",
+                            month: "long",
+                            year: "numeric",
+                        })}</div>
+                        <div><b>Ngày mở bán</b>: {new Date(concertChosen.openTime).toLocaleDateString("vi-VN", {
+                            day: "2-digit",
+                            month: "long",
+                            year: "numeric",
+                        })}</div>
                     </div>
                 </div>
                 <aside className="countdown">
@@ -118,12 +140,24 @@ export default function Payment() {
                                     name="paymethod"
                                     value={m.id}
                                     checked={method === m.id}
-                                    onChange={() => setMethod(m.id)}
+                                    onChange={() => {
+                                        if (m.id === "wallettc" && user.balance < grandTotal) {
+                                            setError("⚠️ Số dư ví không đủ để thanh toán!");
+                                        } else {
+                                            setError(null);
+                                        }
+                                        setMethod(m.id);
+                                    }}
                                 />
                                 <span className="method-label">{m.label}</span>
                                 {m.note && <span className="method-note"> {m.note}</span>}
                             </label>
                         ))}
+                        {error && (
+                            <p style={{ color: "red", fontSize: "14px", marginTop: "5px" }}>
+                                {error}
+                            </p>
+                        )}
                     </section>
 
                     <section className="panel">
@@ -144,20 +178,42 @@ export default function Payment() {
 
                 <aside className="right-col">
                     <section className="panel summary-card">
-                        <div className="panel-head">
+                        <div className="panel-head d-flex justify-content-between align-items-center">
                             <h3>Thông tin đặt vé</h3>
                             <Link to="/booking/seat-selection" className="link-change">Chọn lại vé</Link>
                         </div>
+
                         <div className="summary-body">
-                            <div className="line"><span>Loại vé</span><span>{mockSeat.tier}</span></div>
-                            <div className="line"><span>Mã sự kiện</span><span>{mockSeat.eventId}</span></div>
-                            <hr />
-                            <div className="line"><span>Giá tiền</span><span>{fmtVND(ticketTotal)}</span></div>
-                            <div className="line"><span>Phí camp</span><span>{fmtVND(CAMP_FEE)}</span></div>
-                            <div className="total-row"><b>Tổng cộng</b><b>{fmtVND(grandTotal)}</b></div>
+                            {seats.map((seat, index) => (
+                                <div key={seat.id} className="mb-3 pb-2 border-bottom">
+                                    <div className="line d-flex justify-content-between">
+                                        <span>Loại vé</span>
+                                        <span>{seat.tier}</span>
+                                    </div>
+                                    <div className="line d-flex justify-content-between">
+                                        <span>Số lượng</span>
+                                        <span>{seat.qty}</span>
+                                    </div>
+                                    <div className="line d-flex justify-content-between">
+                                        <span>Giá vé</span>
+                                        <span>{fmtVND(seat.price)}</span>
+                                    </div>
+                                </div>
+                            ))}
+
+                            <div className="line d-flex justify-content-between">
+                                <span>Phí camp</span>
+                                <span>{fmtVND(CAMP_FEE)}</span>
+                            </div>
+
+                            <div className="total-row d-flex justify-content-between fw-bold mt-2">
+                                <b>Tổng cộng</b>
+                                <b>{fmtVND(grandTotal)}</b>
+                            </div>
                         </div>
+
                         <button
-                            className="btn-primary full"
+                            className="btn btn-primary w-100 mt-3"
                             onClick={onPay}
                             disabled={!method || left === 0 || loading}
                         >
@@ -165,14 +221,18 @@ export default function Payment() {
                         </button>
                     </section>
                 </aside>
-            </section>
 
-            <OTPModal
-                open={showOTP}
-                onClose={() => setShowOTP(false)}
-                onSuccess={onOtpSuccess}
-                length={6}
-                ttlSec={5 * 60}
+            </section>
+            <ConfirmPaymentModal
+                open={showConfirm}
+                onClose={() => setShowConfirm(false)}
+                onConfirm={handleConfirmPayment}
+                loading={loading}
+                info={{
+                    ticketType: mockSeat.tier,
+                    methodLabel: payMethods.find((m) => m.id === method)?.label,
+                    total: fmtVND(grandTotal),
+                }}
             />
         </main>
     );

@@ -83,9 +83,9 @@ export default function InfoForm() {
                 <aside className="summary-card">
                     <div className="summary-head">
                         <h3>Thông tin đặt vé</h3>
-                        <Link to="/booking/seat-selection" className="link-change">
+                        {seats.length > 0 ? <Link to={"/booking/seat-selection/" + seats[0].eventId} className="link-change">
                             Chọn lại vé
-                        </Link>
+                        </Link> : ""}
                     </div>
 
                     <div className="summary-body">
@@ -98,7 +98,8 @@ export default function InfoForm() {
                                         <div className="label">Loại vé</div>
                                         <div className="value">
                                             {s.tier}
-                                            <div className="value small">{s.eventId}</div>
+                                            <div className="value small">{s.price.toLocaleString("vi-VN")}</div>
+                                            {/* <div className="value small">{s.eventId}</div> */}
                                         </div>
                                     </div>
                                     <div className="col right">
@@ -161,6 +162,7 @@ export default function InfoForm() {
                                 }
                                 placeholder="email@domain.com"
                                 autoComplete="email"
+                                disabled
                                 inputMode="email"
                             />
                             {errors.email && (
@@ -201,18 +203,6 @@ export default function InfoForm() {
                                     <div className="field-error">{errors.phone}</div>
                                 )}
                             </div>
-                        </div>
-
-                        <div className="form-group">
-                            <label>Mã khách hàng</label>
-                            <input
-                                type="text"
-                                value={info.customerCode || ""}
-                                onChange={(e) =>
-                                    setInfo({ ...info, customerCode: e.target.value })
-                                }
-                                placeholder="887009293100"
-                            />
                         </div>
 
                         <div className="form-group checkbox">

@@ -1,50 +1,15 @@
 ﻿import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import api from "../../api/api"; // ✅ gọi qua axios instance
+import api from "../../api/api";
 import "./Homepage.css";
 
 const tabs = [
     { key: "all", label: "Tất cả thể loại" },
-    { key: "local", label: "Concert Nội địa" },
-    { key: "global", label: "Concert Quốc tế" },
-    { key: "fan", label: "Fan Meeting" },
+    { key: "0", label: "Concert Nội địa" },
+    { key: "1", label: "Concert Quốc tế" },
+    { key: "2", label: "Fan Meeting" },
 ];
 
-// Mock data fallback
-const mockConcerts = [
-    {
-        id: 1,
-        title: "Concert A",
-        cover: "/Ve.png",
-        price: 500000,
-        date: "2025-10-01",
-        type: "local",
-    },
-    {
-        id: 2,
-        title: "Concert B",
-        cover: "/Ve.png",
-        price: 750000,
-        date: "2025-11-20",
-        type: "global",
-    },
-    {
-        id: 3,
-        title: "Concert B",
-        cover: "/Ve.png",
-        price: 750000,
-        date: "2025-11-20",
-        type: "global",
-    },
-    {
-        id: 4,
-        title: "Concert B",
-        cover: "/Ve.png",
-        price: 750000,
-        date: "2025-11-20",
-        type: "global",
-    },
-];
 
 export default function Homepage() {
     const [tab, setTab] = useState("all");
@@ -64,14 +29,13 @@ export default function Homepage() {
             })
             .catch((err) => {
                 console.warn("⚠️ API lỗi, dùng mock data:", err.message);
-                setConcerts(mockConcerts);
             })
             .finally(() => setLoading(false));
     }, []);
 
     // Lọc dữ liệu theo tab
     const filtered = useMemo(
-        () => (tab === "all" ? concerts : concerts.filter((c) => c.type === tab)),
+        () => (tab === "all" ? concerts : concerts.filter((c) => c.type == tab)),
         [tab, concerts]
     );
 
@@ -144,21 +108,25 @@ export default function Homepage() {
                             onClick={() => navigate(`/concerts/${c.id}`)}
                         >
                             <div className="concert-cover">
-                                <img src={c.cover} alt={c.title} />
+                                <img src={c.imageUrl} alt={c.title} />
                             </div>
                             <div className="concert-body">
-                                <h3 className="concert-title">{c.title}</h3>
-                                <p className="price">Từ {c.price.toLocaleString("vi-VN")}₫</p>
+                                <div className="concert-header">
+                                    <h3 className="concert-title">{c.title}</h3>
+                                    <p className="price">
+                                    Từ {Math.min(...c.tickets.map(t => t.price)).toLocaleString("vi-VN")}₫
+                                    </p>
+                                </div>
                                 <p className="meta">
                                     <span className="date">
-                                        {new Date(c.date).toLocaleDateString("vi-VN", {
-                                            day: "2-digit",
-                                            month: "long",
-                                            year: "numeric",
-                                        })}
+                                    {new Date(c.openTime).toLocaleDateString("vi-VN", {
+                                        day: "2-digit",
+                                        month: "long",
+                                        year: "numeric",
+                                    })}
                                     </span>
                                 </p>
-                            </div>
+                                </div>
                         </article>
                     ))}
                 </div>

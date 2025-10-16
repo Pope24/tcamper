@@ -36,10 +36,9 @@ export default function Login() {
                 password,
                 rememberMe: remember,
             });
-
             const userData = res.data;
+            console.log(res)
 
-            // lưu trạng thái đăng nhập thật
             setAuth({
                 user: {
                     id: userData.id,
@@ -47,28 +46,19 @@ export default function Login() {
                     email: userData.email,
                     role: userData.role,
                     avatar: userData.avatar,
+                    balance: userData.balance
                 },
                 token: userData.token,
                 remember,
             });
 
-            window.location.href = userData.redirectUrl || "/";
-        } catch (err) {
-            console.warn("⚠️ API login lỗi:", err.message);
-
-            // ✅ fallback mock để test UI
-            setAuth({
-                user: {
-                    id: "mock-1",
-                    name: "Mock User",
-                    email,
-                    role, // lấy từ select ở FE
-                },
-                token: "mock-token",
-                remember,
-            });
-
             window.location.href = "/";
+        } catch (err) {
+            console.log("⚠️ API login lỗi:", err.message);
+            setError("Email hoặc mật khẩu không hợp lệ");
+            // ✅ fallback mock để test UI
+
+            // window.location.href = "/";
         } finally {
             setLoading(false);
         }
@@ -82,18 +72,7 @@ export default function Login() {
 
             <div className="login-card">
                 <div className="login-header">
-                    <h2 className="login-title">Đăng nhập</h2>
-                    {/* Dropdown role để chọn mock role khi test */}
-                    <select
-                        className="login-role"
-                        value={role}
-                        onChange={(e) => setRole(e.target.value)}
-                        aria-label="Chọn vai trò"
-                    >
-                        <option value="customer">Customer</option>
-                        <option value="camper">Camper</option>
-                        <option value="admin">Admin</option>
-                    </select>
+                    <h2 className="login-title text-center">Đăng nhập</h2>
                 </div>
 
                 <form className="login-form" onSubmit={handleSubmit} noValidate>

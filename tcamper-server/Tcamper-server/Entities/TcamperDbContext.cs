@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection.Emit;
 using System.Text.Json;
 using Tcamper_server.Enums;
+using static Tcamper_server.Entities.TransactionEntity;
 
 namespace Tcamper_server.Entities
 {
@@ -68,6 +70,20 @@ namespace Tcamper_server.Entities
                     v => JsonSerializer.Serialize(v, (JsonSerializerOptions)null),
                     v => JsonSerializer.Deserialize<List<ERegulation>>(v, (JsonSerializerOptions)null)
                 );
+            builder.Entity<BookingEntity>()
+                .Property(e => e.TicketIds)
+                .HasColumnType("jsonb")
+                .HasConversion(
+                    v => JsonSerializer.Serialize(v, (JsonSerializerOptions)null),
+                    v => JsonSerializer.Deserialize<List<string>>(v, (JsonSerializerOptions)null)
+                );
+            builder.Entity<TransactionEntity>()
+                .Property(t => t.Metadata)
+                  .HasColumnType("jsonb")
+                  .HasConversion(
+                      v => JsonSerializer.Serialize(v, new JsonSerializerOptions()),
+                      v => JsonSerializer.Deserialize<TransactionMetadata>(v, new JsonSerializerOptions())
+                  );
         }
     }
 }

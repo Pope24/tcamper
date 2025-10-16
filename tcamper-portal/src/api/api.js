@@ -1,6 +1,7 @@
 ﻿// src/api/api.js
 import axios from "axios";
 import API_BASE_URL from "./config";
+import { useLoading } from "../context/LoadingContext";
 
 // ✅ Instance axios chung
 const api = axios.create({
@@ -10,6 +11,26 @@ const api = axios.create({
     },
 });
 
+export const injectLoadingHandler = (setLoading) => {
+    // Gắn interceptor ngay khi có setLoading
+    api.interceptors.request.use((config) => {
+        setLoading(true);
+        return config;
+    });
+
+    api.interceptors.response.use(
+        (response) => {
+            setTimeout(() => setLoading(false), 3000);
+            return response;
+        },
+        (error) => {
+            setTimeout(() => setLoading(false), 3000);
+            return Promise.reject(error);
+        }
+    );
+};
+
+export default api;
 // =====================
 // AUTH APIs
 // =====================
@@ -32,5 +53,4 @@ export const getConcerts = () => api.get("/concert");
 export const getConcertById = (id) => api.get(`/concert/${id}`);
 
 export const getConcertLayout = (id) => api.get(`/concert/${id}/layout`);
-
-export default api;
+export const getUserById = (id) => api.get(`/user/${id}`);

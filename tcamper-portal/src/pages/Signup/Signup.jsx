@@ -4,15 +4,14 @@ import "./Signup.css";
 import api from "../../api/api"; 
 
 export default function Signup() {
-    const [role, setRole] = useState("buyer");
+    const [role, setRole] = useState("0");
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
-    const [code, setCode] = useState("");
+    const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [agree, setAgree] = useState(false);
 
-    const [sending, setSending] = useState(false);
     const [cooldown, setCooldown] = useState(0);
 
     const [error, setError] = useState("");
@@ -26,27 +25,6 @@ export default function Signup() {
         );
         return () => clearInterval(t);
     }, [cooldown]);
-
-    const handleSendCode = async () => {
-        if (!/\S+@\S+\.\S+/.test(email)) {
-            setError("Email không hợp lệ.");
-            return;
-        }
-        setError("");
-        setSending(true);
-
-        try {
-            // gọi API verify-email (demo BE)
-            await api.post("/auth/verify-email", { email });
-            alert("Mã xác minh đã được gửi đến email!");
-        } catch (err) {
-            console.warn("⚠️ verify-email lỗi:", err.message);
-            alert("Mã xác minh đã được gửi (mock demo).");
-        } finally {
-            setSending(false);
-            setCooldown(60);
-        }
-    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -81,18 +59,16 @@ export default function Signup() {
                 name,
                 email,
                 password,
-                isCamper: role === "seller" // giả định: seller = camper
+                confirmPassword,
+                IsCamper: role == "1"
             });
-
+            console.log(res)
+            console.log(role)
             console.log("✅ Register API:", res.data);
             alert("Đăng ký thành công! Vui lòng kiểm tra email để xác minh.");
             window.location.href = "/login";
         } catch (err) {
-            console.error("❌ Register API error:", err.message);
-
-            // fallback mock
-            alert("Đăng ký thành công (mock). Bạn sẽ được chuyển sang trang đăng nhập.");
-            window.location.href = "/login";
+            alert("Vui lòng kiểm tra lại thông tin đăng nhập")
         } finally {
             setLoading(false);
         }
@@ -110,11 +86,10 @@ export default function Signup() {
                     <select
                         className="signup-role"
                         value={role}
-                        onChange={(e) => setRole(e.target.value)}
+                        onChange={(e) => setRole(Number(e.target.value))}
                     >
-                        <option value="buyer">Người mua</option>
-                        <option value="seller">Người bán</option>
-                        <option value="admin">Admin</option>
+                        <option value="0">Người mua</option>
+                        <option value="1">Người bán</option>
                     </select>
                 </div>
 
@@ -130,31 +105,13 @@ export default function Signup() {
                             onChange={(e) => setName(e.target.value)}
                         />
 
-                        <div className="signup-input-group">
                             <input
-                                className="signup-input with-button"
+                                className="signup-input with-button mt-3"
                                 type="email"
                                 placeholder="Nhập địa chỉ email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                             />
-                            <button
-                                type="button"
-                                className="signup-inline-btn"
-                                onClick={handleSendCode}
-                                disabled={sending || cooldown > 0 || !email}
-                            >
-                                {cooldown > 0 ? `Gửi lại (${cooldown}s)` : "Gửi mã"}
-                            </button>
-                        </div>
-
-                        <input
-                            className="signup-input"
-                            type="text"
-                            placeholder="Nhập mã xác minh"
-                            value={code}
-                            onChange={(e) => setCode(e.target.value)}
-                        />
                     </div>
 
                     <div className="signup-section">
@@ -167,7 +124,7 @@ export default function Signup() {
                             onChange={(e) => setPassword(e.target.value)}
                         />
                         <input
-                            className="signup-input"
+                            className="signup-input mt-3"
                             type="password"
                             placeholder="Xác nhận mật khẩu"
                             value={confirmPassword}

@@ -14,5 +14,10 @@ namespace Tcamper_server.Entities
         public decimal Total { get; set; }
         public EStatusTransaction Status { get; set; }
         public ETypeTransaction TypeTransaction { get; set; }
+        public TransactionMetadata? Metadata { get; set; }
+        public class TransactionMetadata
+        {
+            public string? BookingId { get; set; }
+        }
     }
 }

@@ -4,6 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axios from "axios";
 import API_BASE_URL from "../../../api/config";
+import { useBooking } from "../../../context/BookingContext";
 
 
 // format tiền
@@ -16,6 +17,8 @@ const vnd = (price) =>
 export default function ConcertInfo() {
     const { id } = useParams();
     const navigate = useNavigate();
+
+    const {setConcertChosen} = useBooking();
 
     const [concert, setConcert] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -71,21 +74,28 @@ export default function ConcertInfo() {
             <section className="concert-ticket">
                 <span></span>
                 <div className="ticket-left">
-                    <img src={concert.banner} alt={concert.title} />
+                    <img src={concert.imageUrl} alt={concert.title} />
                 </div>
                 <div className="ticket-right">
                     <h2>{concert.title}</h2>
-                    <p>Mở bán {concert.date}</p>
+                    <p>Mở bán {new Date(concert.openTime).toLocaleDateString("vi-VN", {
+                                        day: "2-digit",
+                                        month: "long",
+                                        year: "numeric",
+                                    })}</p>
                     {concert.time && <p>⏰ {concert.time}</p>}
-                    <p>📍 {concert.location}</p>
+                    <p>📍 {concert.address}</p>
                     <p className="ticket-price">
                         Giá từ:{" "}
-                        {concert.priceFrom ? vnd(concert.priceFrom) : "Đang cập nhật"}
+                        {Math.min(...concert.tickets.map(t => t.price)).toLocaleString("vi-VN")}
                     </p>
 
                     <button
                         className="ticket-btn"
-                        onClick={() => navigate(`/booking/seat-selection/${concert.id}`)}
+                        onClick={() => {
+                            setConcertChosen(concert);
+                            navigate(`/booking/seat-selection/${concert.id}`);
+                        }}
                     >
                         Mua vé ngay
                     </button>
@@ -97,16 +107,20 @@ export default function ConcertInfo() {
                 <section className="concert-section intro">
                     <h3>Giới thiệu concert</h3>
                     <div className="concert-banner">
-                        <img src={concert.cover} alt={concert.title} />
+                        <img src={concert.imageUrl} alt={concert.title} />
                     </div>
                     <div className="concert-subsection">
                         <h4>GIỚI THIỆU VỀ CHƯƠNG TRÌNH</h4>
-                        <p>{concert.programIntro}</p>
+                        <p>{concert.description}</p>
                     </div>
                     <div className="concert-subsection">
                         <h4>THỜI GIAN & ĐỊA ĐIỂM</h4>
-                        <p>Thời gian: {concert.schedule?.dateTime}</p>
-                        <p>Địa điểm: {concert.schedule?.place}</p>
+                        <p>Thời gian: {new Date(concert.eventOpenTime).toLocaleDateString("vi-VN", {
+                                        day: "2-digit",
+                                        month: "long",
+                                        year: "numeric",
+                                    })}</p>
+                        <p>Địa điểm: {concert.address}</p>
                     </div>
                 </section>
 
@@ -116,18 +130,20 @@ export default function ConcertInfo() {
                     <table className="ticket-table">
                         <thead>
                             <tr>
-                                <th>Hạng vé</th>
+                                <th>Loại vé</th>
                                 <th>Giá vé</th>
-                                <th>Tặng kèm</th>
+                                <th>Hạng vé</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {concert.tickets?.map((t, i) => (
-                                <tr key={i}>
-                                    <td>{t.tier}</td>
-                                    <td>{t.price}</td>
-                                    <td>{t.benefit}</td>
-                                </tr>
+                            {concert.tickets?.slice()
+                                .sort((a, b) => a.price - b.price)
+                                .map((t, i) => (
+                                    <tr key={i}>
+                                        <td>{t.nameSeat}</td>
+                                        <td>{t.price.toLocaleString("vi-VN")}</td>
+                                        <td>{t.typeSeatName}</td>
+                                    </tr>
                             ))}
                         </tbody>
                     </table>
@@ -136,22 +152,22 @@ export default function ConcertInfo() {
                 {/* Điều khoản */}
                 <section className="concert-section terms">
                     <h3>Điều kiện & Điều khoản</h3>
-                    {concert.terms?.map((term, i) => (
-                        <p key={i}>
-                            {i + 1}/ {term}
+                    {concert.regulations?.map((term) => (
+                        <p key={term.regulation}>
+                            {term.regulation}/ {term.description}
                         </p>
                     ))}
                 </section>
             </div>
 
             {/* Ban tổ chức */}
-            <section className="organizer-section">
+            {/* <section className="organizer-section">
                 <h3>Ban tổ chức</h3>
                 <div className="organizer-content">
                     <img src={concert.organizer?.logo} alt={concert.organizer?.name} />
-                    <p>{concert.organizer?.name}</p>
+                    <p>{concert.organizer}</p>
                 </div>
-            </section>
+            </section> */}
         </div>
     );
 }

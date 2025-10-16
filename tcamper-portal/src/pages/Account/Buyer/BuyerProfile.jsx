@@ -1,7 +1,8 @@
 ﻿// src/pages/Account/Buyer/BuyerProfile.jsx
 import { NavLink } from "react-router-dom";
 import "../Account.css";
-import { FaTicketAlt, FaBookmark, FaHistory, FaExclamationCircle, FaTag, FaUser } from "react-icons/fa";
+import { FaTicketAlt, FaBookmark, FaHistory, FaExclamationCircle, FaTag, FaUser, FaLongArrowAltDown, FaArrowAltCircleRight } from "react-icons/fa";
+import { logout } from "../../../api/api";
 
 /* ===== Mock data ===== */
 const USER = {
@@ -142,6 +143,15 @@ export default function BuyerProfile() {
                         <NavLink to="/account/profile" className={({ isActive }) => (isActive ? "active" : "")}>
                             <FaUser className="icon" /> Thông tin cá nhân
                         </NavLink>
+                        <button
+                        onClick={async() => {
+                            await logout();
+                            localStorage.removeItem("user");
+                            localStorage.removeItem("token");
+                            window.location = "/";
+                        }} className="logout-link text-start name" style={{fontSize: 15, color:"#374151", padding: "8px 12px", borderBottom: "1px solid #e5e7eb"}}>
+                            <FaArrowAltCircleRight className="icon" /> Đăng xuất
+                        </button>
                     </nav>
                 </aside>
 

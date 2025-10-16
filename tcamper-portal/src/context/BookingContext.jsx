@@ -38,6 +38,8 @@ export function BookingProvider({ children }) {
             0
         );
     }, [seats]);
+    
+    const [concertChosen, setConcertChosen] = useState(null);
 
     const value = {
         seats,
@@ -53,6 +55,8 @@ export function BookingProvider({ children }) {
         otp,
         setOtp,
         total,
+        concertChosen,
+        setConcertChosen
     };
 
     return (

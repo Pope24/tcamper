@@ -169,6 +169,12 @@ body {
     font-weight: 700;
     margin: 0 0 8px;
     line-height: 1.4;
+    min-height: 48px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* hiển thị tối đa 2 dòng */
+  -webkit-box-orient: vertical;
 }
 
 .price {
@@ -239,4 +245,9 @@ body {
     font-weight: 600;
     margin-bottom: 16px;
     color: #111827;
+}
+.price {
+  margin-top: auto;   /* đẩy xuống ngang hàng trong khung card */
+  font-weight: bold;
+  color: #1976d2;
 }

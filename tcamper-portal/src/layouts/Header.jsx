@@ -50,7 +50,7 @@ export default function Header() {
                 <div className="header-left">
                     <Link to="/" className="logo">
                         {/* Đặt file logo thật trong public/logo.png */}
-                        <img src="/logo.png" alt="TCamper" />
+                        <img src="/Logo.png" alt="TCamper" />
                     </Link>
 
                     <form className="search" onSubmit={handleSubmit}>
@@ -99,7 +99,7 @@ export default function Header() {
                         {/* Profile */}
                         {user && (
                             <Link
-                                to={user.role === "buyer" ? "/account/profile" : "/camper/profile"}
+                                to={user.role === "Customer" ? "/account/profile" : "/camper/profile"}
                                 className="icon-btn"
                                 aria-label="Trang cá nhân"
                             >
@@ -110,15 +110,6 @@ export default function Header() {
 
                     {/* Dropdown ngôn ngữ */}
                     <div className="dropdown" ref={dropdownRef}>
-                        <button
-                            className="icon-btn dropdown-toggle"
-                            onClick={() => setOpen((o) => !o)}
-                            aria-label="Chọn ngôn ngữ"
-                        >
-                            <img src="/flags/vn.png" alt="" className="flag-icon" />
-                            <span className="arrow">▼</span>
-                        </button>
-
                         {open && (
                             <div className="dropdown-menu">
                                 <button onClick={clearAuth}>
