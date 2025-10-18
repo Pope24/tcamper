@@ -54,3 +54,10 @@ export const getConcertById = (id) => api.get(`/concert/${id}`);
 
 export const getConcertLayout = (id) => api.get(`/concert/${id}/layout`);
 export const getUserById = (id) => api.get(`/user/${id}`);
+
+
+// =====================
+// Booking APIs (ví dụ đã dùng trước đó)
+// =====================
+export const getBookingByOrdererId = (id) => api.get(`/booking/order/${id}`);
+export const getListTicketsByIds = (listIds) => api.post(`/ticket`, listIds);
