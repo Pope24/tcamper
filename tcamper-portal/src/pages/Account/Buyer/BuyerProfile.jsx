@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import "../Account.css";
 import { FaTicketAlt, FaBookmark, FaHistory, FaExclamationCircle, FaTag, FaUser, FaLongArrowAltDown, FaArrowAltCircleRight } from "react-icons/fa";
-import { logout, getUserById } from "../../../api/api";
+import { logout, getUserById, getBookingByOrdererId } from "../../../api/api";
 
 
 const ORDER_STEPS = [
@@ -58,14 +58,16 @@ function StepsRow({ active = 2 }) {
 }
 
 function OrderCard({ order, activeStep = 2 }) {
-    const subtotal = order.items.reduce((a, b) => a + b.price, 0);
+    // const subtotal = order.totalPrice;
+    
+    const subtotal = order.TotalPrice||0;
 
     return (
         <div className="order-group">
             {/* Panel theo dõi đơn */}
             <section className="panel panel-track">
                 <div className="panel-head">
-                    <h3>Theo dõi đơn hàng của bạn</h3>
+                    <h3>Đơn hàng mới nhất của bạn</h3>
                     <span className="muted">Tạo đơn {order.createdAt}</span>
                 </div>
                 <StepsRow active={activeStep} />
@@ -80,7 +82,7 @@ function OrderCard({ order, activeStep = 2 }) {
                         <div className="right">Số lượng</div>
                         <div className="right">Giá vé</div>
                     </div>
-                    {order.items.map((it, i) => (
+                    {order.TicketIds.map((it, i) => (
                         <div key={i} className="row">
                             <div>
                                 <div className="strong">{it.tier}</div>
@@ -90,6 +92,14 @@ function OrderCard({ order, activeStep = 2 }) {
                             <div className="right">{vnd(it.price)}</div>
                         </div>
                     ))}
+                    {/* <div key={i} className="row">
+                        <div>
+                            <div className="strong">{it.tier}</div>
+                            {it.eventId && <div className="muted">{it.eventId}</div>}
+                        </div>
+                        <div className="right">{String(it.qty).padStart(2, "0")}</div>
+                        <div className="right">{vnd(order.totalPrice)}</div>
+                    </div> */}
                 </div>
                 <div className="order-total">
                     <div className="label strong">Tổng cộng</div>
@@ -106,14 +116,28 @@ export default function BuyerProfile() {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [bookings, setBookings] = useState([]);
     useEffect(() => {
         const fetchUserData = async () => {
             try {         
                 const userString = localStorage.getItem('user');
+                console.log("the user is"+userString);
                 const userObject = JSON.parse(userString);
-                const userId = 'dbc4253a-bc0f-4a8b-a3fe-c4f9edb3911d'; 
-                const response = await getUserById(userId);
-                setUser(response.data); 
+                const userId = userObject.id; 
+                const [userResponse, bookingResponse] = await Promise.all([
+                    getUserById(userId),
+                    getBookingByOrdererId(userId)
+                ]);
+                console.log("the used is "+userId);
+                
+                console.log("hajime",userResponse.data);
+                console.log("the number "+bookingResponse.data.length);
+                setUser(userResponse.data);
+                setBookings(bookingResponse.data);
+                console.log("the number of list ",bookingResponse.data);
+               
+                  
+              
             } catch (err) {
                 setError("Không thể tải dữ liệu người dùng.");
                 console.error(err);
@@ -188,9 +212,23 @@ export default function BuyerProfile() {
                         </div>
                         <button className="btn-wallet">+ Nạp tiền</button>
                     </section>
-
-                    <OrderCard order={CURRENT_ORDER} activeStep={2} />
+                    <OrderCard order={CURRENT_ORDER}  />
                     <OrderCard order={OTHER_ORDER} activeStep={OTHER_ORDER.doneStep} />
+                 <div>
+                        {bookings.length > 0 ? (
+                    bookings.map(booking => (
+                        <OrderCard
+                            key={booking.id} 
+                            order={booking}
+                            activeStep={booking.EStepBooking}
+                        />
+                    ))
+                ) : (
+                    <p>Bạn chưa có đơn hàng nào.</p>
+                )}
+                 </div> 
+                   
+
 
                     <section className="panel">
                         <h3>Vé rao bán của bạn</h3>
