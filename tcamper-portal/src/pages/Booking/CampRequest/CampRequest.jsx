@@ -24,27 +24,27 @@ export default function CampRequest() {
     }, [total]);
 
     const onPay = useCallback(async () => {
-  try {
-    const payload = {
-      ticketIds: seats.map(s => s.id),
-      camperId: camper.id,
-      ordererId: user.id,
-      feeCamp: camper.metadata.fee,
-      totalPrice: grandTotal,
-      stepBooking: 0,
-      isPaid: false
-    };
+        try {
+            // const payload = {
+            //   ticketIds: seats.map(s => s.id),
+            //   camperId: camper.id,
+            //   ordererId: user.id,
+            //   feeCamp: camper.metadata.fee,
+            //   totalPrice: grandTotal,
+            //   stepBooking: 0,
+            //   isPaid: false
+            // };
 
-    console.log("📤 Sending booking payload:", payload);
-    const res = await api.post("/booking", payload);
-    console.log("✅ Booking created:", res.data);
+            // console.log("📤 Sending booking payload:", payload);
+            // const res = await api.post("/booking", payload);
+            // console.log("✅ Booking created:", res.data);
 
-    nav("/booking/payment");
-  } catch (err) {
-    console.error("❌ Booking API error:", err);
-    alert("Có lỗi khi tạo booking, vui lòng thử lại.");
-  }
-}, [seats, camper, nav]);
+            nav("/booking/payment");
+        } catch (err) {
+            console.error("❌ Booking API error:", err);
+            alert("Có lỗi khi tạo booking, vui lòng thử lại.");
+        }
+    }, [seats, camper, nav]);
 
 
     return (
@@ -85,7 +85,7 @@ export default function CampRequest() {
                                 </div>
                                 <div className="row">
                                     <span className="label">Đánh giá:</span>
-                                    <span className="value">{camper.metadata.rating + "⭐"|| "—"}</span>
+                                    <span className="value">{camper.metadata.rating + "⭐" || "—"}</span>
                                 </div>
                             </div>
 

@@ -25,15 +25,20 @@ export default function Payment() {
     const [loading, setLoading] = useState(false);
     const [user, setUser] = useState(null);
     const [error, setError] = useState(null);
-    const ticketTotal = mockSeat.price * mockSeat.qty;
-    const grandTotal = useMemo(() => ticketTotal + CAMP_FEE, [ticketTotal]);
+    const ticketTotal = useMemo(() => {
+        return seats.reduce((sum, seat) => sum + seat.price * seat.qty, 0);
+    }, [seats]);
+
+    const grandTotal = useMemo(() => {
+        return ticketTotal + camper.metadata.fee;
+    }, [ticketTotal, camper.metadata.fee]);
     const mm = String(Math.floor(left / 60)).padStart(2, "0");
     const ss = String(left % 60).padStart(2, "0");
 
     useEffect(() => {
         console.log(seats);
         console.log(info);
-        console.log(camper);
+        console.log(camper.metadata.fee);
         const fetchUser = async () => {
             try {
                 const userId = JSON.parse(localStorage.getItem("user")).id;
@@ -58,16 +63,28 @@ export default function Payment() {
     const handleConfirmPayment = async () => {
         try {
             setLoading(true);
-            const body = {
+            const bodyBooking = {
+                ticketIds: seats.map(s => s.id),
+                camperId: camper.id,
+                ordererId: user.id,
+                stepBooking: 0,
+                totalPrice: grandTotal,
+                feeCamp: camper.metadata.fee,
+                isPaid: false
+            };
+            const resBooking = await api.post("/booking", bodyBooking);
+            const bodyPayment = {
                 userId: user.id,
-                // bookingId: bookingId,       
+                bookingId: resBooking.data.booking.id,
                 type: 2,
                 amount: grandTotal,
                 description: "Thanh toán đặt vé",
             };
-            const res = await api.post("/payment", body);
+            console.log(resBooking)
+            console.log(bodyPayment)
+            const resPayment = await api.post("/payment", bodyPayment);
 
-            const payUrl = res.data?.payUrl || res.data?.url || res.data;
+            const payUrl = resPayment.data?.payUrl || resPayment.data?.url || resPayment.data;
 
             if (payUrl) {
                 window.location.href = payUrl;
@@ -203,7 +220,7 @@ export default function Payment() {
 
                             <div className="line d-flex justify-content-between">
                                 <span>Phí camp</span>
-                                <span>{fmtVND(CAMP_FEE)}</span>
+                                <span>{fmtVND(camper.metadata.fee)}</span>
                             </div>
 
                             <div className="total-row d-flex justify-content-between fw-bold mt-2">
