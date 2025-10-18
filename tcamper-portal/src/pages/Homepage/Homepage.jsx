@@ -1,6 +1,11 @@
 ﻿import { useState, useEffect, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import api from "../../api/api";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/effect-coverflow";
+import "swiper/css/navigation";
+import { EffectCoverflow, Navigation, Pagination, Autoplay } from "swiper/modules";
 import "./Homepage.css";
 
 const tabs = [
@@ -18,72 +23,78 @@ export default function Homepage() {
     const [loading, setLoading] = useState(true);
 
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const query = searchParams.get("search")?.trim().toLowerCase() || null;
 
-  
     useEffect(() => {
         api
             .get("/concert")
             .then((res) => {
-                console.log("✅ Dữ liệu từ BE:", res.data);
+                console.log("Dữ liệu từ BE:", res.data);
                 setConcerts(res.data);
             })
             .catch((err) => {
-                console.warn("⚠️ API lỗi, dùng mock data:", err.message);
+                console.warn("API lỗi, dùng mock data:", err.message);
             })
             .finally(() => setLoading(false));
     }, []);
 
-    // Lọc dữ liệu theo tab
-    const filtered = useMemo(
-        () => (tab === "all" ? concerts : concerts.filter((c) => c.type == tab)),
-        [tab, concerts]
-    );
+    const filtered = useMemo(() => {
+        let list = concerts;
 
-    // Banner slide demo
+        if (tab !== "all") {
+            list = list.filter((c) => String(c.type) === String(tab));
+        }
+
+        if (query) {
+            list = list.filter((c) =>
+                c.title.toLowerCase().includes(query)
+            );
+        }
+
+        return list;
+    }, [tab, concerts, query]);
+
     const banners = [
         { id: 1, img: "/Concept.jpg" },
         { id: 2, img: "/Concept.jpg" },
         { id: 3, img: "/Concept.jpg" },
     ];
-
-    const prev = () => setSlide((s) => (s - 1 + banners.length) % banners.length);
-    const next = () => setSlide((s) => (s + 1) % banners.length);
-
     if (loading) return <p>Đang tải dữ liệu...</p>;
 
     return (
         <main className="home">
             {/* ===== Banner slider ===== */}
-            <section className="banner">
-                <div
-                    className="banner-track"
-                    style={{ transform: `translateX(-${slide * 100}%)` }}
+            <div className="banner-container">
+                <Swiper
+                    effect="coverflow"
+                    grabCursor={true}
+                    centeredSlides={true}
+                    slidesPerView="auto"
+                    loop={true}
+                    coverflowEffect={{
+                        rotate: 0,
+                        stretch: 0,
+                        depth: 180,
+                        modifier: 2,
+                        slideShadows: false,
+                    }}
+                    navigation={true}
+                    pagination={{ clickable: true }}
+                    autoplay={{
+                        delay: 5000,
+                        disableOnInteraction: false,
+                    }}
+                    modules={[EffectCoverflow, Navigation, Pagination, Autoplay]}
+                    className="banner-swiper"
                 >
-                    {banners.map((b, i) => (
-                        <div
-                            key={b.id}
-                            className={`banner-item ${i === slide ? "active" : ""}`}
-                        >
+                    {[...banners, ...banners].map((b) => (
+                        <SwiperSlide key={b.id} className="banner-slide">
                             <img src={b.img} alt={`Banner ${b.id}`} />
-                        </div>
+                        </SwiperSlide>
                     ))}
-                </div>
-                <button className="banner-arrow left" onClick={prev}>
-                    ‹
-                </button>
-                <button className="banner-arrow right" onClick={next}>
-                    ›
-                </button>
-                <div className="banner-dots">
-                    {banners.map((_, i) => (
-                        <div
-                            key={i}
-                            className={`dot ${i === slide ? "active" : ""}`}
-                            onClick={() => setSlide(i)}
-                        />
-                    ))}
-                </div>
-            </section>
+                </Swiper>
+            </div>
 
             {/* ===== Tabs ===== */}
             <section className="concerts">
@@ -114,19 +125,19 @@ export default function Homepage() {
                                 <div className="concert-header">
                                     <h3 className="concert-title">{c.title}</h3>
                                     <p className="price">
-                                    Từ {Math.min(...c.tickets.map(t => t.price)).toLocaleString("vi-VN")}₫
+                                        Từ {Math.min(...c.tickets.map(t => t.price)).toLocaleString("vi-VN")}₫
                                     </p>
                                 </div>
                                 <p className="meta">
                                     <span className="date">
-                                    {new Date(c.openTime).toLocaleDateString("vi-VN", {
-                                        day: "2-digit",
-                                        month: "long",
-                                        year: "numeric",
-                                    })}
+                                        {new Date(c.openTime).toLocaleDateString("vi-VN", {
+                                            day: "2-digit",
+                                            month: "long",
+                                            year: "numeric",
+                                        })}
                                     </span>
                                 </p>
-                                </div>
+                            </div>
                         </article>
                     ))}
                 </div>
@@ -137,11 +148,11 @@ export default function Homepage() {
                 <h2 className="section-title">Gợi ý concert theo địa điểm</h2>
                 <div className="location-grid">
                     <div className="location-card">
-                        <img className="location-cover" src="/DN.png" alt="Hà Nội" />
+                        <img className="location-cover" src="/HN.png" alt="Hà Nội" />
                         <span className="location-title">Hà Nội</span>
                     </div>
                     <div className="location-card">
-                        <img className="location-cover" src="/DN.png" alt="TP.HCM" />
+                        <img className="location-cover" src="/HCM.png" alt="TP.HCM" />
                         <span className="location-title">TP. Hồ Chí Minh</span>
                     </div>
                     <div className="location-card">
@@ -149,7 +160,7 @@ export default function Homepage() {
                         <span className="location-title">Đà Nẵng</span>
                     </div>
                     <div className="location-card">
-                        <img className="location-cover" src="/DN.png" alt="Cần Thơ" />
+                        <img className="location-cover" src="/CT.png" alt="Cần Thơ" />
                         <span className="location-title">Cần Thơ</span>
                     </div>
                 </div>
