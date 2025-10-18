@@ -38,9 +38,7 @@ export default function Header() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        if (q.trim()) {
-            navigate(`/search?q=${encodeURIComponent(q)}`);
-        }
+        navigate(`/?search=${encodeURIComponent(q)}`);
     };
 
     return (
